@@ -3,9 +3,9 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-admin.site.site_header = "BOGO storefront"
+admin.site.site_header = "BOGO Storefront"
 admin.site.site_title = "BOGO admin"
-admin.site.index_title = "Manage the store"
+admin.site.index_title = "Store management"
 
 urlpatterns = [
     path("admin/", admin.site.urls),

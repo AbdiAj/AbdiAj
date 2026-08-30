@@ -25,6 +25,8 @@ backend/
 ├── reviews/           # 1–5 star reviews with cached product aggregates
 ├── favorites/         # per-customer wishlist
 ├── payments/          # payment models + swappable provider layer
+├── static/admin/css/  # blue-and-white admin theme
+├── templates/admin/   # admin base_site override that loads the theme
 └── tests/             # 49 tests covering money, stock, access control
 
 frontend/
@@ -85,6 +87,19 @@ exactly as they will in production behind one reverse proxy.
 ```bash
 cd backend && python manage.py test tests
 ```
+
+---
+
+## Admin theme
+
+The admin wears a blue-and-white skin (`backend/static/admin/css/bogo-admin.css`,
+loaded by `backend/templates/admin/base_site.html`). It overrides Django's own CSS
+variables rather than replacing its stylesheets, so upgrades keep working: change
+`--bogo-navy`, `--bogo-blue` and `--bogo-blue-soft` at the top of the file to
+re-brand it. Light and dark themes are both defined, and the theme toggle in the
+header still works.
+
+Run `python manage.py collectstatic` before deploying so WhiteNoise serves it.
 
 ---
 

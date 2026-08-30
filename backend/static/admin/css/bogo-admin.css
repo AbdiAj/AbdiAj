@@ -1,0 +1,523 @@
+/* ===========================================================================
+   BOGO admin theme — a clean blue-and-white skin over Django's admin.
+   Loaded after the stock stylesheets, so it overrides the CSS variables the
+   admin already uses and then adds a small number of structural refinements.
+   =========================================================================== */
+
+html[data-theme="light"],
+html:root,
+:root {
+  /* Brand blues */
+  --bogo-navy: #10315c;
+  --bogo-navy-deep: #0b2444;
+  --bogo-blue: #1c5fa8;
+  --bogo-blue-hover: #17508f;
+  --bogo-blue-soft: #eaf2fb;
+  --bogo-blue-line: #d3e2f3;
+
+  --primary: var(--bogo-blue);
+  --secondary: var(--bogo-navy);
+  --accent: #ffffff;
+  --primary-fg: #ffffff;
+
+  --body-fg: #1f2733;
+  --body-bg: #ffffff;
+  --body-quiet-color: #5b6779;
+  --body-medium-color: #3d4757;
+  --body-loud-color: #0d1622;
+
+  --header-color: #ffffff;
+  --header-branding-color: #ffffff;
+  --header-bg: var(--bogo-navy);
+  --header-link-color: #ffffff;
+
+  --breadcrumbs-fg: #cfe0f3;
+  --breadcrumbs-link-fg: #ffffff;
+  --breadcrumbs-bg: var(--bogo-blue);
+
+  --link-fg: var(--bogo-blue);
+  --link-hover-color: var(--bogo-navy);
+  --link-selected-fg: var(--bogo-navy);
+
+  --hairline-color: #eef2f7;
+  --border-color: #d8e0ea;
+
+  --error-fg: #c0392b;
+  --message-success-bg: #e8f6ed;
+  --message-warning-bg: #fdf4e3;
+  --message-error-bg: #fdecea;
+
+  --darkened-bg: #f6f9fd;   /* panel and table-header ground */
+  --selected-bg: var(--bogo-blue-soft);
+  --selected-row: var(--bogo-blue-soft);
+
+  --button-fg: #ffffff;
+  --button-bg: var(--bogo-blue);
+  --button-hover-bg: var(--bogo-blue-hover);
+  --default-button-bg: var(--bogo-navy);
+  --default-button-hover-bg: var(--bogo-navy-deep);
+  --close-button-bg: #6b7688;
+  --close-button-hover-bg: #4a5364;
+  --delete-button-bg: #c0392b;
+  --delete-button-hover-bg: #a5301f;
+
+  --object-tools-fg: #ffffff;
+  --object-tools-bg: var(--bogo-blue);
+  --object-tools-hover-bg: var(--bogo-navy);
+}
+
+/* --------------------------------------------------------------- header */
+#header {
+  background: linear-gradient(180deg, #143a68 0%, var(--bogo-navy) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 3px rgba(16, 49, 92, 0.18);
+  padding: 14px 40px;
+}
+
+#branding h1 {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-size: 1.15rem;
+}
+#branding h1 a:link,
+#branding h1 a:visited { color: #ffffff; }
+
+#user-tools {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.72);
+}
+#user-tools a,
+#logout-form button {
+  border-bottom: 0;
+  padding: 3px 9px;
+  border-radius: 4px;
+  transition: background-color 140ms ease;
+}
+#user-tools a:hover,
+#logout-form button:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------- breadcrumbs */
+div.breadcrumbs {
+  background: var(--bogo-blue);
+  color: var(--breadcrumbs-fg);
+  padding: 11px 40px;
+  font-size: 0.78rem;
+  border-bottom: 0;
+}
+div.breadcrumbs a { color: #ffffff; }
+div.breadcrumbs a:focus,
+div.breadcrumbs a:hover { color: #cfe0f3; }
+
+/* ------------------------------------------------------------- sidebar */
+#nav-sidebar {
+  background: var(--darkened-bg);
+  border-inline-end: 1px solid var(--border-color);
+}
+.main > #nav-sidebar { padding-top: 8px; }
+
+#nav-sidebar .module th {
+  background: transparent;
+  padding: 0;
+}
+#nav-sidebar .module caption,
+#nav-sidebar .module th[scope="row"] > a { font-weight: 500; }
+
+/* Panel headers are a quiet tinted band with dark type, not a solid navy
+   bar - a form of six fieldsets should not read as six banners. */
+.module caption,
+.module h2,
+.inline-group h2,
+#changelist-filter h2 {
+  background: #f1f6fc;
+  color: var(--bogo-navy);
+  border-bottom: 1px solid var(--bogo-blue-line);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border-radius: 5px 5px 0 0;
+}
+.module caption a:link,
+.module caption a:visited { color: var(--bogo-navy); }
+.inline-group h2 { border-radius: 0; }
+
+/* forms.css paints fieldset and inline headings with --header-bg and loads
+   after this file, so these need to out-specify it rather than out-order it. */
+fieldset.module .fieldset-heading,
+fieldset.module .inline-heading,
+.inline-group fieldset .fieldset-heading,
+.inline-group fieldset .inline-heading,
+body :not(.inline-related) .collapse summary {
+  background: #f1f6fc;
+  color: var(--bogo-navy);
+  border: 1px solid var(--bogo-blue-line);
+  border-width: 0 0 1px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+}
+body :not(.inline-related) .collapse summary::marker { color: var(--bogo-blue); }
+.collapse summary .fieldset-heading,
+.collapse summary .inline-heading { background: transparent; border: 0; padding: 0; }
+
+/* The sidebar reads as a quiet index, not a stack of navy blocks. */
+#nav-sidebar .module,
+#nav-sidebar table,
+#nav-sidebar tr,
+#nav-sidebar th,
+#nav-sidebar td {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+#nav-sidebar caption {
+  background: transparent;
+  color: var(--body-quiet-color);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 16px 14px 6px;
+  border-radius: 0;
+}
+#nav-sidebar caption a:link,
+#nav-sidebar caption a:visited { color: var(--body-quiet-color); }
+#nav-sidebar tbody tr,
+#nav-sidebar tbody th,
+#nav-sidebar tbody td {
+  background: transparent;
+  border-bottom: 0;
+  padding: 0;
+}
+#nav-sidebar .module + .module { margin-top: 4px; }
+#nav-sidebar .module caption + tbody tr:first-child th a { padding-top: 6px; }
+/* Model row and its "Add" link share a line box so the two columns align. */
+#nav-sidebar th[scope="row"] a,
+#nav-sidebar td a {
+  display: block;
+  padding: 6px 14px;
+  border-radius: 4px;
+  line-height: 20px;
+}
+#nav-sidebar th[scope="row"] a { font-size: 0.8rem; }
+#nav-sidebar td a {
+  color: var(--body-quiet-color);
+  font-size: 0.72rem;
+  text-align: end;
+}
+#nav-sidebar td a:hover { color: var(--bogo-blue); background: transparent; }
+
+#nav-sidebar a:hover,
+#nav-sidebar th[scope="row"] a:focus {
+  background: var(--bogo-blue-soft);
+  color: var(--bogo-navy);
+}
+/* nav_sidebar.css colours the active app heading with --header-color, which
+   is white here; the sidebar ground is light, so restate it. */
+#nav-sidebar .current-app .section:link,
+#nav-sidebar .current-app .section:visited {
+  color: var(--bogo-navy);
+  font-weight: 700;
+}
+#nav-sidebar .current-model { background: transparent; }
+#nav-sidebar .current-model th[scope="row"] a {
+  background: var(--bogo-blue-soft);
+  color: var(--bogo-navy);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--bogo-blue);
+}
+#nav-sidebar .current-model td a { color: var(--bogo-blue); }
+
+#nav-filter {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin: 8px 10px;
+  width: calc(100% - 20px);
+  background: #ffffff;
+}
+#nav-filter:focus { border-color: var(--bogo-blue); outline: none; }
+
+/* -------------------------------------------------------------- panels */
+.module {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(16, 49, 92, 0.05);
+  overflow: hidden;
+}
+.dashboard .module table th { width: auto; }
+
+/* -------------------------------------------------------------- tables */
+#changelist table thead th {
+  background: var(--darkened-bg);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--body-quiet-color);
+  padding: 11px 10px;
+}
+#changelist table thead th a { color: var(--body-medium-color); }
+
+#changelist tbody tr > * { padding: 9px 10px; vertical-align: middle; }
+/* Identifier columns stay on one line so rows keep an even height. */
+#result_list td.field-sku, #result_list th.field-sku,
+#result_list td.field-order_number, #result_list th.field-order_number,
+#result_list td.field-created_at,
+#result_list td.field-stock_badge,
+#result_list td.field-price,
+#result_list td.field-sale_price,
+#result_list td.field-money,
+#result_list th.field-name, #result_list td.field-name,
+#result_list th.field-label, #result_list td.field-label,
+#result_list th.field-title, #result_list td.field-title,
+#result_list td.field-category,
+#result_list td.field-provider_key,
+#result_list td.field-status_badge,
+#result_list td.field-payment_badge { white-space: nowrap; }
+#result_list th.field-thumbnail,
+#result_list td.field-thumbnail,
+#result_list td.action-checkbox { width: 1%; white-space: nowrap; }
+#result_list img { border-radius: 3px; }
+#changelist tbody tr:hover > * { background: var(--bogo-blue-soft); }
+#result_list tbody tr.selected > * { background: #dcebfb; }
+.row1 { background: #ffffff; }
+.row2 { background: #f8fafd; }
+
+#content { padding-top: 18px; }
+#content-main { min-width: 0; }
+
+#changelist-form .results {
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow-x: auto;
+  box-shadow: 0 1px 2px rgba(16, 49, 92, 0.05);
+}
+#result_list { border: 0; }
+
+/* --------------------------------------------------------------- tools */
+.object-tools a {
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 7px 14px;
+  text-transform: uppercase;
+  box-shadow: 0 1px 2px rgba(16, 49, 92, 0.16);
+}
+
+/* ------------------------------------------------------------- filters */
+#changelist-filter {
+  background: var(--darkened-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+#changelist-filter h2 { border-radius: 5px 5px 0 0; }
+#changelist-filter h3 {
+  color: var(--body-medium-color);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+#changelist-filter li.selected {
+  border-inline-start-color: var(--bogo-blue);
+}
+#changelist-filter li.selected a { color: var(--bogo-blue); font-weight: 600; }
+#changelist-filter a:focus,
+#changelist-filter a:hover { color: var(--bogo-navy); }
+
+#toolbar {
+  background: var(--darkened-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 10px;
+}
+#toolbar form #searchbar {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 7px 10px;
+  min-width: 18rem;
+}
+#toolbar form #searchbar:focus { border-color: var(--bogo-blue); outline: none; }
+
+.actions {
+  background: var(--darkened-bg);
+  border: 1px solid var(--border-color);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  padding: 9px 12px;
+}
+
+/* ------------------------------------------------------------- buttons */
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input,
+a.button {
+  border-radius: 4px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  padding: 9px 16px;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+.button:hover,
+input[type=submit]:hover,
+input[type=button]:hover { box-shadow: 0 1px 3px rgba(16, 49, 92, 0.22); }
+
+.submit-row {
+  background: var(--darkened-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 14px;
+}
+
+/* --------------------------------------------------------------- forms */
+.aligned label { color: var(--body-medium-color); font-weight: 600; }
+
+input[type=text],
+input[type=password],
+input[type=email],
+input[type=url],
+input[type=number],
+input[type=tel],
+textarea,
+select,
+.vTextField {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 8px 10px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+input:focus,
+textarea:focus,
+select:focus,
+.vTextField:focus {
+  border-color: var(--bogo-blue);
+  box-shadow: 0 0 0 3px rgba(28, 95, 168, 0.14);
+  outline: none;
+}
+
+fieldset.module { margin-bottom: 18px; }
+.help, p.help, form p.help, div.help { color: var(--body-quiet-color); }
+
+.paginator {
+  border-top: 1px solid var(--border-color);
+  padding: 12px 0 0;
+  font-size: 0.8rem;
+}
+.paginator a:link,
+.paginator a:visited {
+  background: var(--bogo-blue);
+  border-radius: 4px;
+  padding: 4px 9px;
+}
+.paginator a:focus,
+.paginator a:hover { background: var(--bogo-navy); }
+.paginator .this-page {
+  background: var(--bogo-blue-soft);
+  border-radius: 4px;
+  color: var(--bogo-navy);
+  padding: 4px 9px;
+}
+
+/* -------------------------------------------------------------- login */
+.login #header {
+  background: var(--bogo-navy);
+  border-radius: 6px 6px 0 0;
+  padding: 18px 16px;
+}
+.login #container {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px -18px rgba(16, 49, 92, 0.45);
+  overflow: hidden;
+}
+.login .submit-row { background: transparent; border: 0; padding: 12px 0 0; }
+.login .submit-row input[type=submit] { width: 100%; }
+
+/* ---------------------------------------------------------- dark theme */
+html[data-theme="dark"] {
+  --primary: #2f6fb5;
+  --secondary: #16304f;
+  --accent: #ffffff;
+  --primary-fg: #f4f7fb;
+
+  --body-fg: #e6ecf4;
+  --body-bg: #101720;
+  --body-quiet-color: #a8b4c4;
+  --body-medium-color: #cbd6e4;
+  --body-loud-color: #ffffff;
+
+  --header-bg: #0d1926;
+  --header-branding-color: #ffffff;
+
+  --breadcrumbs-bg: #16304f;
+  --breadcrumbs-fg: #b9cde6;
+  --breadcrumbs-link-fg: #ffffff;
+
+  --link-fg: #7fb6f0;
+  --link-hover-color: #a9d0f7;
+  --link-selected-fg: #a9d0f7;
+
+  --hairline-color: #1c2734;
+  --border-color: #263242;
+
+  --darkened-bg: #16202c;
+  --selected-bg: #1a2a3d;
+  --selected-row: #1d3350;
+
+  --button-bg: #2f6fb5;
+  --button-hover-bg: #3f83cd;
+  --default-button-bg: #235a95;
+  --default-button-hover-bg: #2f6fb5;
+  --object-tools-bg: #2f6fb5;
+  --object-tools-hover-bg: #3f83cd;
+}
+html[data-theme="dark"] #header { background: #0d1926; }
+html[data-theme="dark"] .module { background: #131c27; }
+html[data-theme="dark"] .row1 { background: #131c27; }
+html[data-theme="dark"] .row2 { background: #16202c; }
+html[data-theme="dark"] #changelist tbody tr:hover > * { background: #1a2a3d; }
+html[data-theme="dark"] .module caption,
+html[data-theme="dark"] .module h2,
+html[data-theme="dark"] .inline-group h2,
+html[data-theme="dark"] #changelist-filter h2,
+html[data-theme="dark"] fieldset.module .fieldset-heading,
+html[data-theme="dark"] fieldset.module .inline-heading,
+html[data-theme="dark"] body :not(.inline-related) .collapse summary {
+  background: #16232f;
+  color: #dce8f6;
+  border-bottom-color: #24344a;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) #header { background: #0d1926; }
+}
+
+/* ------------------------------------------------------- action icons */
+/* Recolour the row-action glyphs from Django's green/red to the brand blue
+   so the sidebar and inlines stay on one palette. */
+.addlink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%231c5fa8' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  background-size: 13px 13px;
+  background-position: 0 2px;
+}
+/* The sidebar reads better as a plain word than as an icon + word. */
+#nav-sidebar td a.addlink { background-image: none; padding-left: 0; }
+
+.changelink,
+.inlinechangelink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%235b6779' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E");
+  background-size: 13px 13px;
+  background-position: 0 2px;
+}
