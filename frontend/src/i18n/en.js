@@ -1,0 +1,190 @@
+export default {
+  meta: { code: 'en', dir: 'ltr', label: 'EN', nativeLabel: 'English' },
+
+  nav: {
+    about: 'About', journal: 'Journal', contact: 'Contact', shop: 'Shop',
+    collections: 'Collections', newArrivals: 'New Arrivals', bestSellers: 'Best Sellers',
+    sale: 'Sale', allBags: 'All Bags', account: 'Account', search: 'Search',
+    favorites: 'Favorites', cart: 'Bag', menu: 'Menu', close: 'Close',
+    discoverBag: 'Discover Available Bag', openMenu: 'Open menu', closeMenu: 'Close menu',
+    language: 'Language', currency: 'Currency', skipToContent: 'Skip to content',
+  },
+
+  hero: {
+    previous: 'Previous slide', next: 'Next slide',
+    goTo: 'Go to slide {n}', shopNow: 'Shop now',
+  },
+
+  home: {
+    bestSellerTitle: 'Shop Best Seller',
+    bestSellerSubtitle: 'Browse, select, and order your perfect pieces in just a few steps\nwith our smooth and user-friendly shopping experience.',
+    regularSellerTitle: 'Shop Regular Seller',
+    regularSellerSubtitle: 'Browse, select, and order your perfect pieces in just a few steps\nwith our smooth and user-friendly shopping experience.',
+    viewMore: 'View More',
+    newArrivals: 'New Arrivals',
+    newArrivalsSubtitle: 'The most recent additions to the workshop.',
+  },
+
+  product: {
+    addToCart: 'Add to Bag', adding: 'Adding…', added: 'Added to your bag',
+    outOfStock: 'Out of stock', lowStock: 'Only {n} left', inStock: 'In stock',
+    selectVariant: 'Select an option', selectColor: 'Colour', quantity: 'Quantity',
+    variant: 'Option', description: 'Description', materials: 'Materials',
+    details: 'Details', reviews: 'Reviews', relatedTitle: 'You may also like',
+    sku: 'SKU', category: 'Category', save: 'Save {n}%', addToFavorites: 'Add to favourites',
+    removeFromFavorites: 'Remove from favourites', increase: 'Increase quantity',
+    decrease: 'Decrease quantity', gallery: 'Product gallery',
+    viewImage: 'View image {n}', share: 'Share', backToShop: 'Back to shop',
+    priceWas: 'Was {price}',
+  },
+
+  reviews: {
+    title: 'Reviews', write: 'Write a review', update: 'Update your review',
+    rating: 'Rating', ratingLabel: '{n} out of 5 stars', reviewTitle: 'Title',
+    reviewBody: 'Your review', submit: 'Submit review', submitting: 'Submitting…',
+    empty: 'No reviews yet. Be the first to write one.',
+    signInPrompt: 'Sign in to write a review.', verified: 'Verified purchase',
+    countLabel: '{n} reviews', countLabelOne: '1 review', averageLabel: 'Average rating',
+    thanks: 'Thank you — your review has been published.',
+    yours: 'Your review', delete: 'Delete review',
+  },
+
+  shop: {
+    title: 'All Bags', results: '{n} results', resultsOne: '1 result',
+    filters: 'Filters', clearFilters: 'Clear all', category: 'Category',
+    colour: 'Colour', price: 'Price', sort: 'Sort by', apply: 'Apply',
+    empty: 'Nothing matches these filters yet.',
+    sorts: {
+      featured: 'Featured', newest: 'Newest', price_asc: 'Price: low to high',
+      price_desc: 'Price: high to low', rating: 'Highest rated', popular: 'Most reviewed',
+      name_asc: 'Name: A–Z', name_desc: 'Name: Z–A',
+    },
+    loadMore: 'Load more', onSale: 'On sale', inStockOnly: 'In stock only',
+    priceFrom: 'From', priceTo: 'To',
+  },
+
+  search: {
+    title: 'Search', placeholder: 'Search bags, colours, SKU…',
+    hint: 'Type at least two characters.', noResults: 'No products match “{q}”.',
+    resultsFor: '{n} results for “{q}”', viewAll: 'View all results',
+    close: 'Close search', recent: 'Popular searches',
+  },
+
+  cart: {
+    title: 'Your Bag', empty: 'Your bag is empty.',
+    emptyAction: 'Continue shopping', subtotal: 'Subtotal', shipping: 'Shipping',
+    total: 'Total', freeShipping: 'Free', checkout: 'Proceed to Checkout',
+    remove: 'Remove', removeItem: 'Remove {name} from your bag',
+    quantity: 'Qty', itemCount: '{n} items', itemCountOne: '1 item',
+    continueShopping: 'Continue shopping', updating: 'Updating…',
+    calculatedAtCheckout: 'Calculated at checkout',
+  },
+
+  checkout: {
+    title: 'Checkout', customerInformation: 'Customer Information',
+    shippingAddress: 'Shipping Address', paymentMethod: 'Payment Method',
+    orderSummary: 'Order Summary', placeOrder: 'Place Order', placing: 'Placing your order…',
+    fullName: 'Full name', email: 'Email', phone: 'Phone', address: 'Address',
+    address2: 'Apartment, suite (optional)', city: 'City', state: 'State / Province',
+    postalCode: 'Postal code', country: 'Country', notes: 'Order notes (optional)',
+    notesPlaceholder: 'Delivery instructions, gift message…',
+    payingIn: 'You are paying in {currency}.',
+    sandboxNotice: 'Development sandbox: this records a test payment. No money is taken.',
+    noPaymentMethods: 'No payment method is available for this currency yet.',
+    backToCart: 'Back to bag', required: 'Required',
+  },
+
+  order: {
+    confirmedTitle: 'Thank you — your order is placed',
+    confirmedBody: 'We have emailed a confirmation to {email}. Your order number is {number}.',
+    number: 'Order number', status: 'Status', paymentStatus: 'Payment',
+    placedOn: 'Placed on', items: 'Items', shippingTo: 'Shipping to',
+    viewOrders: 'View your orders', continueShopping: 'Continue shopping',
+    myOrders: 'Your Orders', noOrders: 'You have not placed an order yet.',
+    total: 'Total', cancel: 'Cancel order', cancelling: 'Cancelling…',
+    cancelled: 'This order has been cancelled.',
+    pendingPaymentNote: 'Payment has not been collected yet.',
+    sandboxBadge: 'Sandbox payment — no real transaction',
+    statuses: {
+      pending: 'Pending', confirmed: 'Confirmed', processing: 'Processing',
+      shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled',
+      paid: 'Paid', failed: 'Failed', refunded: 'Refunded',
+    },
+    sources: { web: 'Website', whatsapp: 'WhatsApp', admin: 'Admin' },
+  },
+
+  auth: {
+    signIn: 'Sign In', signOut: 'Sign Out', register: 'Create Account',
+    email: 'Email', password: 'Password', currentPassword: 'Current password',
+    newPassword: 'New password', firstName: 'First name', lastName: 'Last name',
+    phone: 'Phone', signInTitle: 'Sign in to your account',
+    registerTitle: 'Create your account',
+    noAccount: 'No account yet?', hasAccount: 'Already have an account?',
+    signingIn: 'Signing in…', creating: 'Creating your account…',
+    profile: 'Profile', profileSaved: 'Your details have been saved.',
+    save: 'Save changes', saving: 'Saving…', changePassword: 'Change password',
+    passwordChanged: 'Your password has been changed.',
+    guestCheckoutNote: 'You can check out without an account.',
+    accountTitle: 'Your Account', details: 'Details', orders: 'Orders',
+    passwordHint: 'At least 8 characters.',
+  },
+
+  favorites: {
+    title: 'Favourites', empty: 'You have not saved anything yet.',
+    signInPrompt: 'Sign in to save favourites to your account.',
+    added: 'Saved to favourites', removed: 'Removed from favourites',
+  },
+
+  whatsapp: {
+    button: 'Order via WhatsApp',
+    hint: 'Send this order to us on WhatsApp and we will confirm it by message.',
+    greeting: 'Hello, I would like to order:',
+    product: 'Product', variantLabel: 'Option', colour: 'Colour',
+    quantity: 'Quantity', price: 'Price', subtotal: 'Subtotal',
+    shipping: 'Shipping', total: 'Total', customerName: 'Customer name',
+    phone: 'Phone', address: 'Address', notes: 'Notes',
+    unavailable: 'WhatsApp ordering is not configured yet.',
+  },
+
+  journal: { title: 'Journal', readMore: 'Read more', back: 'Back to Journal', empty: 'No articles yet.' },
+
+  footer: {
+    shop: 'Shop', customerService: 'Customer Service', company: 'Company',
+    newsletter: 'Newsletter',
+    newsletterCopy: 'Get the latest updates and exclusive offers.',
+    emailPlaceholder: 'Enter your email', subscribe: 'Subscribe',
+    subscribed: 'Thank you — you are on the list.',
+    rights: '© {year} BOGO. All rights reserved.',
+    contactUs: 'Contact Us', shippingDelivery: 'Shipping & Delivery',
+    returns: 'Returns & Exchanges', faq: 'FAQ', aboutUs: 'About Us',
+    careers: 'Careers', instagram: 'Instagram', facebook: 'Facebook',
+    pinterest: 'Pinterest', youtube: 'YouTube',
+  },
+
+  common: {
+    loading: 'Loading…', retry: 'Try again', error: 'Something went wrong.',
+    networkError: 'We could not reach the store. Check your connection and try again.',
+    notFound: 'We could not find that page.', backHome: 'Back to home',
+    close: 'Close', of: 'of', new: 'New', sale: 'Sale', from: 'From',
+    optional: 'optional', yes: 'Yes', no: 'No', dismiss: 'Dismiss',
+    required: 'This field is required.', invalidEmail: 'Enter a valid email address.',
+    breadcrumbHome: 'Home',
+  },
+
+  errors: {
+    product_not_found: 'That product could not be found.',
+    product_inactive: 'That product is no longer available.',
+    out_of_stock: 'This item is out of stock.',
+    insufficient_stock: 'There is not enough stock for that quantity.',
+    invalid_variant: 'That option is not available.',
+    variant_required: 'Please choose an option first.',
+    invalid_color: 'That colour is not available.',
+    quantity_limit: 'You have reached the maximum quantity for this item.',
+    cart_empty: 'Your bag is empty.',
+    authentication_required: 'Please sign in to continue.',
+    checkout_failed: 'We could not complete your order.',
+    unsupported_currency: 'That currency is not available.',
+    not_found: 'We could not find that.',
+    server_error: 'Something went wrong on our side. Please try again.',
+  },
+}

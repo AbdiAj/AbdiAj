@@ -1,0 +1,192 @@
+export default {
+  meta: { code: 'ur', dir: 'rtl', label: 'اردو', nativeLabel: 'اردو' },
+
+  nav: {
+    about: 'ہمارے بارے میں', journal: 'جرنل', contact: 'رابطہ', shop: 'دکان',
+    collections: 'مجموعے', newArrivals: 'نئی آمد', bestSellers: 'بہترین فروخت',
+    sale: 'سیل', allBags: 'تمام بیگ', account: 'اکاؤنٹ', search: 'تلاش',
+    favorites: 'پسندیدہ', cart: 'بیگ', menu: 'مینو', close: 'بند کریں',
+    discoverBag: 'دستیاب بیگ دیکھیں', openMenu: 'مینو کھولیں', closeMenu: 'مینو بند کریں',
+    language: 'زبان', currency: 'کرنسی', skipToContent: 'مواد پر جائیں',
+  },
+
+  hero: {
+    previous: 'پچھلی سلائیڈ', next: 'اگلی سلائیڈ',
+    goTo: 'سلائیڈ {n} پر جائیں', shopNow: 'ابھی خریدیں',
+  },
+
+  home: {
+    bestSellerTitle: 'بہترین فروخت ہونے والی مصنوعات خریدیں',
+    bestSellerSubtitle: 'ہمارے آسان اور سہل خریداری کے تجربے کے ساتھ چند ہی مراحل میں\nاپنی پسندیدہ اشیاء دیکھیں، منتخب کریں اور آرڈر کریں۔',
+    regularSellerTitle: 'باقاعدہ فروخت ہونے والی مصنوعات',
+    regularSellerSubtitle: 'ہمارے آسان اور سہل خریداری کے تجربے کے ساتھ چند ہی مراحل میں\nاپنی پسندیدہ اشیاء دیکھیں، منتخب کریں اور آرڈر کریں۔',
+    viewMore: 'مزید دیکھیں',
+    newArrivals: 'نئی آمد',
+    newArrivalsSubtitle: 'ورکشاپ میں تیار ہونے والی تازہ ترین اشیاء۔',
+  },
+
+  product: {
+    addToCart: 'بیگ میں شامل کریں', adding: 'شامل کیا جا رہا ہے…',
+    added: 'آپ کے بیگ میں شامل کر دیا گیا',
+    outOfStock: 'اسٹاک ختم', lowStock: 'صرف {n} باقی', inStock: 'دستیاب',
+    selectVariant: 'ایک آپشن منتخب کریں', selectColor: 'رنگ', quantity: 'تعداد',
+    variant: 'آپشن', description: 'تفصیل', materials: 'مواد',
+    details: 'تفصیلات', reviews: 'تبصرے', relatedTitle: 'یہ بھی پسند آ سکتا ہے',
+    sku: 'ایس کے یو', category: 'زمرہ', save: '{n}% بچت',
+    addToFavorites: 'پسندیدہ میں شامل کریں', removeFromFavorites: 'پسندیدہ سے ہٹائیں',
+    increase: 'تعداد بڑھائیں', decrease: 'تعداد کم کریں', gallery: 'تصاویر',
+    viewImage: 'تصویر {n} دیکھیں', share: 'شیئر کریں', backToShop: 'دکان پر واپس',
+    priceWas: 'پہلے {price}',
+  },
+
+  reviews: {
+    title: 'تبصرے', write: 'تبصرہ لکھیں', update: 'اپنا تبصرہ اپ ڈیٹ کریں',
+    rating: 'درجہ بندی', ratingLabel: '5 میں سے {n} ستارے', reviewTitle: 'عنوان',
+    reviewBody: 'آپ کا تبصرہ', submit: 'تبصرہ بھیجیں', submitting: 'بھیجا جا رہا ہے…',
+    empty: 'ابھی کوئی تبصرہ نہیں۔ پہلا تبصرہ آپ لکھیں۔',
+    signInPrompt: 'تبصرہ لکھنے کے لیے سائن اِن کریں۔', verified: 'تصدیق شدہ خریداری',
+    countLabel: '{n} تبصرے', countLabelOne: '1 تبصرہ', averageLabel: 'اوسط درجہ بندی',
+    thanks: 'شکریہ — آپ کا تبصرہ شائع کر دیا گیا ہے۔',
+    yours: 'آپ کا تبصرہ', delete: 'تبصرہ حذف کریں',
+  },
+
+  shop: {
+    title: 'تمام بیگ', results: '{n} نتائج', resultsOne: '1 نتیجہ',
+    filters: 'فلٹر', clearFilters: 'سب صاف کریں', category: 'زمرہ',
+    colour: 'رنگ', price: 'قیمت', sort: 'ترتیب دیں', apply: 'لاگو کریں',
+    empty: 'ان فلٹرز سے کوئی چیز میل نہیں کھاتی۔',
+    sorts: {
+      featured: 'نمایاں', newest: 'نئی ترین', price_asc: 'قیمت: کم سے زیادہ',
+      price_desc: 'قیمت: زیادہ سے کم', rating: 'بہترین درجہ بندی', popular: 'سب سے زیادہ تبصرے',
+      name_asc: 'نام: الف تا ی', name_desc: 'نام: ی تا الف',
+    },
+    loadMore: 'مزید دکھائیں', onSale: 'سیل پر', inStockOnly: 'صرف دستیاب',
+    priceFrom: 'سے', priceTo: 'تک',
+  },
+
+  search: {
+    title: 'تلاش', placeholder: 'بیگ، رنگ یا ایس کے یو تلاش کریں…',
+    hint: 'کم از کم دو حروف لکھیں۔', noResults: '”{q}“ سے کوئی مصنوعات نہیں ملیں۔',
+    resultsFor: '”{q}“ کے لیے {n} نتائج', viewAll: 'تمام نتائج دیکھیں',
+    close: 'تلاش بند کریں', recent: 'مقبول تلاشیں',
+  },
+
+  cart: {
+    title: 'آپ کا بیگ', empty: 'آپ کا بیگ خالی ہے۔',
+    emptyAction: 'خریداری جاری رکھیں', subtotal: 'ذیلی میزان', shipping: 'ترسیل',
+    total: 'کل رقم', freeShipping: 'مفت', checkout: 'چیک آؤٹ پر جائیں',
+    remove: 'ہٹائیں', removeItem: '{name} کو بیگ سے ہٹائیں',
+    quantity: 'تعداد', itemCount: '{n} اشیاء', itemCountOne: '1 شے',
+    continueShopping: 'خریداری جاری رکھیں', updating: 'اپ ڈیٹ ہو رہا ہے…',
+    calculatedAtCheckout: 'چیک آؤٹ پر شمار ہوگی',
+  },
+
+  checkout: {
+    title: 'چیک آؤٹ', customerInformation: 'گاہک کی معلومات',
+    shippingAddress: 'ترسیل کا پتہ', paymentMethod: 'ادائیگی کا طریقہ',
+    orderSummary: 'آرڈر کا خلاصہ', placeOrder: 'آرڈر مکمل کریں',
+    placing: 'آپ کا آرڈر بھیجا جا رہا ہے…',
+    fullName: 'پورا نام', email: 'ای میل', phone: 'فون', address: 'پتہ',
+    address2: 'اپارٹمنٹ، سویٹ (اختیاری)', city: 'شہر', state: 'صوبہ',
+    postalCode: 'پوسٹل کوڈ', country: 'ملک', notes: 'آرڈر سے متعلق ہدایات (اختیاری)',
+    notesPlaceholder: 'ترسیل کی ہدایات، تحفے کا پیغام…',
+    payingIn: 'آپ {currency} میں ادائیگی کر رہے ہیں۔',
+    sandboxNotice: 'ڈیویلپمنٹ موڈ: یہ صرف آزمائشی ادائیگی درج کرتا ہے، کوئی رقم وصول نہیں کی جاتی۔',
+    noPaymentMethods: 'اس کرنسی کے لیے ابھی کوئی طریقۂ ادائیگی دستیاب نہیں۔',
+    backToCart: 'بیگ پر واپس', required: 'لازمی',
+  },
+
+  order: {
+    confirmedTitle: 'شکریہ — آپ کا آرڈر موصول ہو گیا',
+    confirmedBody: 'ہم نے {email} پر تصدیقی ای میل بھیج دی ہے۔ آپ کا آرڈر نمبر {number} ہے۔',
+    number: 'آرڈر نمبر', status: 'حالت', paymentStatus: 'ادائیگی',
+    placedOn: 'تاریخ', items: 'اشیاء', shippingTo: 'ترسیل کا پتہ',
+    viewOrders: 'اپنے آرڈر دیکھیں', continueShopping: 'خریداری جاری رکھیں',
+    myOrders: 'آپ کے آرڈر', noOrders: 'آپ نے ابھی تک کوئی آرڈر نہیں دیا۔',
+    total: 'کل رقم', cancel: 'آرڈر منسوخ کریں', cancelling: 'منسوخ کیا جا رہا ہے…',
+    cancelled: 'یہ آرڈر منسوخ کر دیا گیا ہے۔',
+    pendingPaymentNote: 'ادائیگی ابھی وصول نہیں ہوئی۔',
+    sandboxBadge: 'آزمائشی ادائیگی — کوئی حقیقی لین دین نہیں',
+    statuses: {
+      pending: 'زیرِ التوا', confirmed: 'تصدیق شدہ', processing: 'تیاری میں',
+      shipped: 'روانہ', delivered: 'پہنچا دیا گیا', cancelled: 'منسوخ',
+      paid: 'ادا شدہ', failed: 'ناکام', refunded: 'رقم واپس',
+    },
+    sources: { web: 'ویب سائٹ', whatsapp: 'واٹس ایپ', admin: 'ایڈمن' },
+  },
+
+  auth: {
+    signIn: 'سائن اِن', signOut: 'سائن آؤٹ', register: 'اکاؤنٹ بنائیں',
+    email: 'ای میل', password: 'پاس ورڈ', currentPassword: 'موجودہ پاس ورڈ',
+    newPassword: 'نیا پاس ورڈ', firstName: 'پہلا نام', lastName: 'آخری نام',
+    phone: 'فون', signInTitle: 'اپنے اکاؤنٹ میں سائن اِن کریں',
+    registerTitle: 'اپنا اکاؤنٹ بنائیں',
+    noAccount: 'ابھی اکاؤنٹ نہیں ہے؟', hasAccount: 'پہلے سے اکاؤنٹ ہے؟',
+    signingIn: 'سائن اِن ہو رہا ہے…', creating: 'اکاؤنٹ بنایا جا رہا ہے…',
+    profile: 'پروفائل', profileSaved: 'آپ کی تفصیلات محفوظ کر دی گئی ہیں۔',
+    save: 'تبدیلیاں محفوظ کریں', saving: 'محفوظ ہو رہا ہے…', changePassword: 'پاس ورڈ تبدیل کریں',
+    passwordChanged: 'آپ کا پاس ورڈ تبدیل کر دیا گیا ہے۔',
+    guestCheckoutNote: 'آپ بغیر اکاؤنٹ کے بھی خریداری مکمل کر سکتے ہیں۔',
+    accountTitle: 'آپ کا اکاؤنٹ', details: 'تفصیلات', orders: 'آرڈر',
+    passwordHint: 'کم از کم 8 حروف۔',
+  },
+
+  favorites: {
+    title: 'پسندیدہ', empty: 'آپ نے ابھی تک کچھ محفوظ نہیں کیا۔',
+    signInPrompt: 'پسندیدہ اشیاء اپنے اکاؤنٹ میں محفوظ کرنے کے لیے سائن اِن کریں۔',
+    added: 'پسندیدہ میں محفوظ ہو گیا', removed: 'پسندیدہ سے ہٹا دیا گیا',
+  },
+
+  whatsapp: {
+    button: 'واٹس ایپ پر آرڈر کریں',
+    hint: 'یہ آرڈر ہمیں واٹس ایپ پر بھیجیں، ہم پیغام کے ذریعے تصدیق کر دیں گے۔',
+    greeting: 'السلام علیکم، میں یہ آرڈر کرنا چاہتا/چاہتی ہوں:',
+    product: 'مصنوعات', variantLabel: 'آپشن', colour: 'رنگ',
+    quantity: 'تعداد', price: 'قیمت', subtotal: 'ذیلی میزان',
+    shipping: 'ترسیل', total: 'کل رقم', customerName: 'گاہک کا نام',
+    phone: 'فون', address: 'پتہ', notes: 'ہدایات',
+    unavailable: 'واٹس ایپ آرڈرنگ ابھی ترتیب نہیں دی گئی۔',
+  },
+
+  journal: { title: 'جرنل', readMore: 'مزید پڑھیں', back: 'جرنل پر واپس', empty: 'ابھی کوئی مضمون نہیں۔' },
+
+  footer: {
+    shop: 'دکان', customerService: 'کسٹمر سروس', company: 'کمپنی',
+    newsletter: 'نیوز لیٹر',
+    newsletterCopy: 'تازہ ترین خبریں اور خصوصی پیشکشیں حاصل کریں۔',
+    emailPlaceholder: 'اپنی ای میل درج کریں', subscribe: 'شامل ہوں',
+    subscribed: 'شکریہ — آپ فہرست میں شامل ہو گئے ہیں۔',
+    rights: '© {year} بوگو۔ تمام حقوق محفوظ ہیں۔',
+    contactUs: 'ہم سے رابطہ کریں', shippingDelivery: 'شپنگ اور ترسیل',
+    returns: 'واپسی اور تبادلہ', faq: 'اکثر پوچھے گئے سوالات', aboutUs: 'ہمارے بارے میں',
+    careers: 'ملازمتیں', instagram: 'انسٹاگرام', facebook: 'فیس بک',
+    pinterest: 'پنٹرسٹ', youtube: 'یوٹیوب',
+  },
+
+  common: {
+    loading: 'لوڈ ہو رہا ہے…', retry: 'دوبارہ کوشش کریں', error: 'کچھ غلط ہو گیا۔',
+    networkError: 'ہم اسٹور تک نہیں پہنچ سکے۔ اپنا انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔',
+    notFound: 'یہ صفحہ نہیں مل سکا۔', backHome: 'مرکزی صفحے پر واپس',
+    close: 'بند کریں', of: 'میں سے', new: 'نیا', sale: 'سیل', from: 'سے',
+    optional: 'اختیاری', yes: 'جی ہاں', no: 'نہیں', dismiss: 'ہٹائیں',
+    required: 'یہ خانہ لازمی ہے۔', invalidEmail: 'درست ای میل درج کریں۔',
+    breadcrumbHome: 'مرکزی صفحہ',
+  },
+
+  errors: {
+    product_not_found: 'یہ مصنوعات نہیں مل سکیں۔',
+    product_inactive: 'یہ مصنوعات اب دستیاب نہیں۔',
+    out_of_stock: 'یہ شے اسٹاک میں نہیں ہے۔',
+    insufficient_stock: 'اتنی تعداد کے لیے اسٹاک کافی نہیں۔',
+    invalid_variant: 'یہ آپشن دستیاب نہیں۔',
+    variant_required: 'پہلے ایک آپشن منتخب کریں۔',
+    invalid_color: 'یہ رنگ دستیاب نہیں۔',
+    quantity_limit: 'آپ اس شے کی زیادہ سے زیادہ تعداد تک پہنچ گئے ہیں۔',
+    cart_empty: 'آپ کا بیگ خالی ہے۔',
+    authentication_required: 'جاری رکھنے کے لیے سائن اِن کریں۔',
+    checkout_failed: 'ہم آپ کا آرڈر مکمل نہیں کر سکے۔',
+    unsupported_currency: 'یہ کرنسی دستیاب نہیں۔',
+    not_found: 'یہ نہیں مل سکا۔',
+    server_error: 'ہماری طرف سے کوئی مسئلہ پیش آیا۔ دوبارہ کوشش کریں۔',
+  },
+}

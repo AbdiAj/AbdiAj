@@ -1,0 +1,77 @@
+/* ---------------------------------------------------------------------------
+   Design tokens. One warm, editorial palette used by every surface.
+   --------------------------------------------------------------------------- */
+:root {
+  /* Neutrals */
+  --ivory: #faf8f4;
+  --page: #f6f3ee;
+  --surface: #ffffff;
+  --card: #efeae2;
+  --card-hover: #eae4db;
+  --sand: #e8dfd2;
+  --line: #e2dbd0;
+  --line-strong: #cdc4b6;
+
+  /* Ink */
+  --ink: #1b1916;
+  --ink-soft: #46403a;
+  --muted: #8a8177;
+  --muted-light: #a89f94;
+  --on-dark: #f4efe7;
+  --on-dark-muted: rgba(244, 239, 231, 0.66);
+
+  /* Accents */
+  --accent: #8a5a34;
+  --accent-soft: #b08d57;
+  --danger: #96331f;
+  --success: #3f6b4a;
+
+  /* Typography */
+  --font-display: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-urdu: "Noto Naskh Arabic", "Jameel Noori Nastaleeq", "Segoe UI", serif;
+
+  --fs-micro: 0.6875rem;   /* 11px - eyebrows, marquee */
+  --fs-small: 0.75rem;     /* 12px - meta, captions */
+  --fs-body: 0.8125rem;    /* 13px - nav, body copy */
+  --fs-base: 0.875rem;     /* 14px - product names, inputs */
+  --fs-lead: 1rem;         /* 16px */
+  --fs-title: 1.625rem;    /* 26px - section titles */
+  --fs-hero: clamp(2.25rem, 4.1vw, 3.5rem);
+
+  --tracking-wide: 0.14em;
+  --tracking-title: 0.055em;
+  --tracking-nav: 0.02em;
+
+  /* Space */
+  --gutter: 2rem;
+  --container: 1240px;
+  --section-y: 4.5rem;
+
+  /* Shape */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-pill: 999px;
+
+  /* Motion - calm, editorial timings */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0.05, 0.36, 1);
+  --dur-fast: 220ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
+  --dur-hero: 1200ms;
+
+  --shadow-soft: 0 18px 44px -28px rgba(40, 30, 20, 0.4);
+  --shadow-panel: 0 24px 70px -32px rgba(40, 30, 20, 0.45);
+
+  --header-h: 3.25rem;
+}
+
+[dir="rtl"] {
+  --font-display: "Noto Naskh Arabic", "Jost", serif;
+  --font-body: "Noto Naskh Arabic", "Inter", serif;
+  --tracking-wide: 0;
+  --tracking-title: 0;
+  --tracking-nav: 0;
+}
