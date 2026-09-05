@@ -1,0 +1,29 @@
+SAMPLE SALES DATASET (excerpt — paste into Excel and use Text to Columns)
+=========================================================================
+date,branch,product,quantity,unit_price,salesperson
+2025-01-03,Hodan,Laptop bag,4,12.00,Amina
+2025-01-03,Bakaara,Phone case,18,3.50,Maxamed
+2025-01-04,Hodan,Wireless mouse,7,8.00,Amina
+2025-01-05,Wadajir,Laptop bag,2,12.00,Faduma
+2025-01-06,Bakaara,Charger 20W,11,9.50,Maxamed
+2025-01-07,Hodan,Headphones,3,22.00,Liibaan
+2025-01-09,Wadajir,Phone case,25,3.50,Faduma
+2025-01-11,Hodan,Charger 20W,9,9.50,Amina
+2025-01-12,Bakaara,Headphones,5,22.00,Maxamed
+2025-01-14,Wadajir,Wireless mouse,6,8.00,Liibaan
+2025-02-02,Hodan,Laptop bag,6,12.00,Amina
+2025-02-04,Bakaara,Phone case,30,3.50,Maxamed
+2025-02-07,Wadajir,Headphones,4,22.00,Faduma
+2025-02-11,Hodan,Charger 20W,14,9.50,Liibaan
+2025-02-15,Bakaara,Wireless mouse,8,8.00,Maxamed
+2025-03-01,Hodan,Headphones,7,22.00,Amina
+2025-03-05,Wadajir,Laptop bag,5,12.00,Faduma
+2025-03-08,Bakaara,Charger 20W,16,9.50,Maxamed
+2025-03-12,Hodan,Phone case,22,3.50,Liibaan
+2025-03-19,Wadajir,Wireless mouse,9,8.00,Faduma
+
+TASKS
+  1. Add a revenue column: = quantity * unit_price
+  2. Pivot: revenue by branch and month
+  3. Chart: monthly revenue trend
+  4. XLOOKUP the product category from a second sheet

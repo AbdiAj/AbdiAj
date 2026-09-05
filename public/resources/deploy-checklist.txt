@@ -1,0 +1,17 @@
+PRODUCTION DEPLOYMENT CHECKLIST
+===============================
+
+[ ] npm run build passes with zero errors
+[ ] No console.log left in production code
+[ ] Environment variables set on the host
+    DATABASE_URL, AUTH_SECRET, NEXT_PUBLIC_SITE_URL
+[ ] Database migrations applied (prisma migrate deploy)
+[ ] Meta title + description on every page
+[ ] Open Graph image renders correctly
+[ ] sitemap.xml and robots.txt reachable
+[ ] Favicon and manifest present
+[ ] 404 page styled
+[ ] Forms tested end to end on the deployed URL
+[ ] Mobile layout checked at 360px, 768px, 1280px
+[ ] Lighthouse: performance and accessibility above 90
+[ ] HTTPS enforced, security headers set

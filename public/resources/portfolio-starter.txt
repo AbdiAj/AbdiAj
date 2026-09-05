@@ -1,0 +1,39 @@
+PORTFOLIO STARTER — FILE STRUCTURE
+==================================
+
+baro-portfolio/
+  index.html
+  styles.css
+  script.js
+  images/
+    profile.jpg
+
+index.html (skeleton)
+---------------------
+<!DOCTYPE html>
+<html lang="so">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Magacayga — Web Developer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav">...</header>
+    <section class="hero">...</section>
+    <section class="services">...</section>
+    <section class="projects">...</section>
+    <section class="contact">...</section>
+    <footer>...</footer>
+    <script src="script.js"></script>
+  </body>
+</html>
+
+styles.css (starting tokens)
+----------------------------
+:root {
+  --brand: #1f47e0;
+  --ink: #111827;
+  --muted: #6b7280;
+  --radius: 14px;
+}

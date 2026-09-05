@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1f47e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1080" cy="90" r="200" fill="rgba(255,255,255,.06)"/>
+  <circle cx="120" cy="560" r="160" fill="rgba(255,125,10,.18)"/>
+  <rect x="80" y="120" width="64" height="64" rx="18" fill="#3366f5"/>
+  <text x="100" y="166" font-family="Sora, sans-serif" font-size="34" font-weight="800" fill="#fff">B</text>
+  <text x="164" y="166" font-family="Sora, sans-serif" font-size="34" font-weight="700" fill="#fff">Baro Academy</text>
+  <text x="80" y="300" font-family="Sora, sans-serif" font-size="72" font-weight="800" fill="#fff">Learn Today.</text>
+  <text x="80" y="386" font-family="Sora, sans-serif" font-size="72" font-weight="800" fill="#ff9b32">Build Your Future.</text>
+  <text x="80" y="460" font-family="Inter, sans-serif" font-size="28" fill="rgba(255,255,255,.82)">Practical online courses in Somali, English and Arabic.</text>
+  <text x="80" y="540" font-family="Inter, sans-serif" font-size="24" fill="rgba(255,255,255,.6)">Web Development · Design · Marketing · Business · English</text>
+</svg>

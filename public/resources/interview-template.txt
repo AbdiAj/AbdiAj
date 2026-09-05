@@ -1,0 +1,23 @@
+INTERVIEW ANSWER TEMPLATE (STAR)
+================================
+
+Question: Tell me about a difficult situation at work.
+
+S — Situation (1 sentence)
+   "Last year our team had to deliver a monthly report while two colleagues were on leave."
+
+T — Task (1 sentence)
+   "I was responsible for collecting the data from three departments on time."
+
+A — Action (2-3 sentences)
+   "I built a shared spreadsheet with clear deadlines, sent one reminder two days before,
+    and offered to enter the numbers myself for the busiest department."
+
+R — Result (1 sentence, with a number if possible)
+   "We delivered the report one day early, and the shared sheet is still used every month."
+
+---
+PREPARE THREE STORIES you can adapt:
+  1. A time you solved a problem
+  2. A time you worked in a team
+  3. A time you made a mistake and fixed it

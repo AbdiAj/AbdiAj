@@ -1,0 +1,27 @@
+BARO ACADEMY — WEB DEVELOPMENT ROADMAP
+=======================================
+
+Toddobaadka 1: HTML
+  - Qaab-dhismeedka bogga, cinwaanno, qoraal, liisas
+  - Sawirro, xiriiriyeyaal, foomam
+  - Layli: bog "Ku saabsan aniga"
+
+Toddobaadka 2: CSS
+  - Selectors, midabada, farta, box model
+  - Flexbox iyo Grid
+  - Responsive design (mobile-first)
+  - Layli: dib u naqshadee boggii toddobaadkii hore
+
+Toddobaadka 3: JavaScript
+  - Doorsoomayaal, hawlo, shuruudo
+  - DOM iyo dhacdooyin
+  - Layli: menu taleefan iyo foom la xaqiijiyo
+
+Toddobaadka 4: Mashruuca
+  - Portfolio dhammaystiran
+  - GitHub + Netlify/Vercel deployment
+  - CV update iyo xiriiriyaha la wadaago
+
+Ilo dheeraad ah:
+  - developer.mozilla.org (MDN)
+  - web.dev/learn
