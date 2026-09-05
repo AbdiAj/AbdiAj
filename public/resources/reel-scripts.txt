@@ -1,0 +1,25 @@
+REEL SCRIPT TEMPLATES (30 ilbiriqsi)
+====================================
+
+TEMPLATE 1 — "3 QALAD"
+  0-3s  HOOK: "Saddex qalad ayaa ganacsigaagu maalin walba lacag ku lumiyaa."
+  3-10s Qalad 1 + xal
+  10-18s Qalad 2 + xal
+  18-26s Qalad 3 + xal
+  26-30s CTA: "Raac si aad u barato talooyin badan."
+
+TEMPLATE 2 — "KA HOR / KA DIB"
+  0-3s  HOOK: Muuji natiijada dhammaadka marka hore
+  3-8s  "Sidan ayay ahayd..."
+  8-22s Tallaabooyinka (3 qaybood)
+  22-30s Natiijada + CTA
+
+TEMPLATE 3 — "SU'AAL LA IWEYDIIYAY"
+  0-3s  "Waxaa la i weydiiyay: ..."
+  3-25s Jawaabta oo la kala saaray
+  25-30s "Su'aal kale ma qabtaa? Faallo ku qor."
+
+XUSUUSNOW
+  - Qoraal (captions) mar walba ku dar — 70% dadku waa cod la'aan daawadaan
+  - 9:16 (1080x1920)
+  - Muuqaalka ugu fiican: 15-35 ilbiriqsi

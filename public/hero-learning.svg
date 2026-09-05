@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 675" width="900" height="675" role="img" aria-label="Students learning online with Baro Academy">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#dbe8ff"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f47e0"/><stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9b32"/><stop offset="1" stop-color="#f06000"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="675" fill="url(#sky)"/>
+  <circle cx="760" cy="120" r="150" fill="#ffffff" opacity=".55"/>
+  <circle cx="120" cy="600" r="120" fill="#3366f5" opacity=".08"/>
+
+  <!-- desk -->
+  <rect x="90" y="500" width="720" height="18" rx="9" fill="#c9d6ef"/>
+  <rect x="150" y="518" width="16" height="90" rx="8" fill="#c9d6ef"/>
+  <rect x="734" y="518" width="16" height="90" rx="8" fill="#c9d6ef"/>
+
+  <!-- laptop -->
+  <rect x="270" y="235" width="360" height="235" rx="16" fill="url(#screen)"/>
+  <rect x="290" y="255" width="320" height="195" rx="8" fill="#0b1226"/>
+  <rect x="240" y="470" width="420" height="26" rx="13" fill="#b9c8e6"/>
+
+  <!-- lesson UI on screen -->
+  <rect x="308" y="274" width="130" height="10" rx="5" fill="#3366f5"/>
+  <rect x="308" y="296" width="220" height="8" rx="4" fill="#33415c"/>
+  <rect x="308" y="314" width="180" height="8" rx="4" fill="#33415c"/>
+  <rect x="308" y="342" width="284" height="70" rx="10" fill="#16233f"/>
+  <circle cx="345" cy="377" r="18" fill="#ffffff" opacity=".92"/>
+  <path d="M339 368l16 9-16 9z" fill="#1f47e0"/>
+  <rect x="376" y="366" width="150" height="8" rx="4" fill="#3d5680"/>
+  <rect x="376" y="382" width="96" height="8" rx="4" fill="#2b3d5e"/>
+  <rect x="308" y="424" width="284" height="6" rx="3" fill="#233150"/>
+  <rect x="308" y="424" width="176" height="6" rx="3" fill="#ff9b32"/>
+
+  <!-- progress card -->
+  <g transform="translate(620,150)">
+    <rect width="210" height="118" rx="18" fill="#ffffff" opacity=".97"/>
+    <rect x="20" y="22" width="34" height="34" rx="10" fill="#e8f7ee"/>
+    <path d="M30 39l6 6 12-13" stroke="#12a150" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="66" y="26" width="110" height="10" rx="5" fill="#111827"/>
+    <rect x="66" y="44" width="76" height="8" rx="4" fill="#94a3b8"/>
+    <rect x="20" y="76" width="170" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="20" y="76" width="120" height="8" rx="4" fill="#1f47e0"/>
+    <rect x="20" y="94" width="60" height="7" rx="3.5" fill="#cbd5e1"/>
+  </g>
+
+  <!-- certificate card -->
+  <g transform="translate(70,190)">
+    <rect width="180" height="130" rx="18" fill="#ffffff" opacity=".97"/>
+    <circle cx="46" cy="46" r="22" fill="url(#warm)"/>
+    <path d="M38 46l6 6 12-13" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="20" y="84" width="140" height="9" rx="4.5" fill="#111827"/>
+    <rect x="20" y="102" width="96" height="8" rx="4" fill="#94a3b8"/>
+    <path d="M46 68v14l-9-5-9 5V68" fill="#f06000" opacity=".7"/>
+  </g>
+
+  <!-- learner silhouettes -->
+  <g fill="#1f47e0" opacity=".9">
+    <circle cx="200" cy="430" r="34"/>
+    <path d="M146 520a54 54 0 01108 0z"/>
+  </g>
+  <g fill="#0f172a" opacity=".85">
+    <circle cx="700" cy="430" r="34"/>
+    <path d="M646 520a54 54 0 01108 0z"/>
+  </g>
+
+  <!-- books -->
+  <g transform="translate(690,470)">
+    <rect width="86" height="12" rx="4" fill="#ff9b32"/>
+    <rect y="-14" width="72" height="12" rx="4" fill="#3366f5"/>
+    <rect y="-28" width="80" height="12" rx="4" fill="#12a150"/>
+  </g>
+</svg>

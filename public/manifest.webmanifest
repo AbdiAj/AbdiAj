@@ -1,0 +1,12 @@
+{
+  "name": "Baro Academy",
+  "short_name": "Baro",
+  "description": "Learn Today. Build Your Future. Practical online courses in Somali, English and Arabic.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f47e0",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

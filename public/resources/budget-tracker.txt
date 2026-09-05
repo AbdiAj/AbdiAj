@@ -1,0 +1,42 @@
+PYTHON BUDGET TRACKER — STARTER
+===============================
+
+import csv
+from pathlib import Path
+from datetime import date
+
+DATA_FILE = Path("expenses.csv")
+MONTHLY_BUDGET = 500.0
+
+
+def load_expenses():
+    if not DATA_FILE.exists():
+        return []
+    with DATA_FILE.open(newline="", encoding="utf-8") as f:
+        return [row for row in csv.DictReader(f)]
+
+
+def add_expense(category: str, amount: float, when: str | None = None):
+    when = when or date.today().isoformat()
+    is_new = not DATA_FILE.exists()
+    with DATA_FILE.open("a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        if is_new:
+            writer.writerow(["date", "category", "amount"])
+        writer.writerow([when, category, f"{amount:.2f}"])
+
+
+def monthly_total(expenses, month: str) -> float:
+    return sum(float(e["amount"]) for e in expenses if e["date"].startswith(month))
+
+
+def by_category(expenses):
+    totals = {}
+    for e in expenses:
+        totals[e["category"]] = totals.get(e["category"], 0) + float(e["amount"])
+    return dict(sorted(totals.items(), key=lambda kv: kv[1], reverse=True))
+
+
+# TASK 1: add a menu loop (add / report / quit)
+# TASK 2: warn when monthly_total > MONTHLY_BUDGET
+# TASK 3: handle bad input with try/except ValueError

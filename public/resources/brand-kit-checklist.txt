@@ -1,0 +1,30 @@
+BRAND KIT — WAXA MACMIILKA LA SIIYO
+===================================
+
+1. LOGO
+   [ ] SVG (asaasi)
+   [ ] PNG caddaan asal ah (1000px, 2000px)
+   [ ] PNG asal madow
+   [ ] Nooc hal midab ah (madow / caddaan)
+   [ ] Astaanta keliya (icon / favicon)
+
+2. MIDABADA
+   [ ] Midabka aasaasiga ah — HEX, RGB, CMYK
+   [ ] Midab taageero
+   [ ] Midabada dhexdhexaadka ah (cawl 3)
+
+3. FARTA
+   [ ] Farta cinwaanka + cabbirada
+   [ ] Farta qoraalka + cabbirada
+   [ ] Xiriiriyaha soo dejinta farta
+
+4. TUSAALAYAAL
+   [ ] Kaarka ganacsiga
+   [ ] Boosto Instagram (3)
+   [ ] Cover Facebook
+   [ ] Madax warqadeed (letterhead)
+
+5. HAGE (PDF 4-8 bog)
+   [ ] Sida logo-ga loo isticmaalo / looma isticmaalo
+   [ ] Meel bannaan oo logo-ga ku wareegsan
+   [ ] Cabbirka ugu yar
