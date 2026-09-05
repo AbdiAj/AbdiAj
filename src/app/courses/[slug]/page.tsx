@@ -11,6 +11,7 @@ import Avatar from '@/components/Avatar';
 import Rating from '@/components/Rating';
 import Reveal from '@/components/Reveal';
 import Curriculum from '@/components/Curriculum';
+import CoursePreview from '@/components/CoursePreview';
 import ReviewForm from '@/components/ReviewForm';
 import CourseCard from '@/components/CourseCard';
 import ProgressBar from '@/components/ProgressBar';
@@ -88,6 +89,11 @@ export default async function CourseDetailPage({ params }: { params: Params }) {
         })
       ).map((row) => row.lessonId)
     : [];
+
+  const previewVideoUrl =
+    course.promoVideoUrl ??
+    course.lessons.find((lesson) => lesson.isPreview && lesson.videoUrl)?.videoUrl ??
+    null;
 
   const categoryName =
     locale === 'so' ? course.category.nameSo : locale === 'ar' ? course.category.nameAr : course.category.name;
@@ -194,16 +200,25 @@ export default async function CourseDetailPage({ params }: { params: Params }) {
           {/* Purchase card */}
           <aside className="lg:-mb-24">
             <div className="overflow-hidden rounded-2xl border border-ink-100 bg-white text-ink-900 shadow-lift">
-              <div className="relative aspect-[16/10] bg-ink-100">
-                <Image
-                  src={course.thumbnail}
-                  alt={course.title}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 380px"
-                  className="object-cover"
+              {previewVideoUrl ? (
+                <CoursePreview
+                  src={previewVideoUrl}
+                  poster={course.thumbnail}
+                  title={course.title}
+                  strings={{ ...t.video, previewLabel: t.course.preview }}
                 />
-              </div>
+              ) : (
+                <div className="relative aspect-[16/10] bg-ink-100">
+                  <Image
+                    src={course.thumbnail}
+                    alt={course.title}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 380px"
+                    className="object-cover"
+                  />
+                </div>
+              )}
 
               <div className="p-6">
                 <div className="flex items-baseline gap-3">

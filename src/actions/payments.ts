@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import type { PaymentProvider } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
-import { createCharge, newReference } from '@/lib/payments';
+import { createCharge, isSandboxMode, newReference } from '@/lib/payments';
 import { PLAN_PRICES } from '@/lib/plans';
 
 const PROVIDERS: Record<string, PaymentProvider> = {
@@ -36,7 +36,9 @@ export async function payAction(formData: FormData): Promise<void> {
   if (!course && !PLAN_PRICES[plan]) redirect('/pricing');
 
   const reference = newReference();
-  const provider = PROVIDERS[method] ?? 'STRIPE';
+  // In sandbox mode every record is stored as SANDBOX so no row can be mistaken
+  // for a real settled payment later.
+  const provider = isSandboxMode() ? 'SANDBOX' : (PROVIDERS[method] ?? 'STRIPE');
 
   const payment = await prisma.payment.create({
     data: {

@@ -10,6 +10,7 @@ import {
   type FormState,
 } from '@/actions/auth';
 import { AlertIcon, CheckIcon } from './Icons';
+import PasswordField from './PasswordField';
 
 const initial: FormState = { ok: false };
 
@@ -30,6 +31,8 @@ export type AuthStrings = {
   orContinue: string;
   devLinkNote: string;
   loading: string;
+  showPassword: string;
+  hidePassword: string;
 };
 
 function Alert({ kind, children }: { kind: 'error' | 'success'; children: React.ReactNode }) {
@@ -63,24 +66,22 @@ export function LoginForm({ strings, next }: { strings: AuthStrings; next?: stri
         </label>
         <input id="email" name="email" type="email" required autoComplete="email" className="input" />
       </div>
-      <div>
-        <div className="flex items-center justify-between">
-          <label htmlFor="password" className="label">
-            {strings.password}
-          </label>
-          <Link href="/forgot-password" className="mb-1.5 text-xs font-medium text-brand-600 hover:underline">
+      <PasswordField
+        id="password"
+        name="password"
+        label={strings.password}
+        autoComplete="current-password"
+        showLabel={strings.showPassword}
+        hideLabel={strings.hidePassword}
+        trailing={
+          <Link
+            href="/forgot-password"
+            className="mb-1.5 text-xs font-medium text-brand-600 transition-colors duration-200 hover:text-brand-800 hover:underline"
+          >
             {strings.forgotLink}
           </Link>
-        </div>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          required
-          autoComplete="current-password"
-          className="input"
-        />
-      </div>
+        }
+      />
 
       {state.error && <Alert kind="error">{state.error}</Alert>}
 
@@ -116,34 +117,24 @@ export function RegisterForm({ strings, next }: { strings: AuthStrings; next?: s
         </label>
         <input id="email" name="email" type="email" required autoComplete="email" className="input" />
       </div>
-      <div>
-        <label htmlFor="password" className="label">
-          {strings.password}
-        </label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          required
-          minLength={8}
-          autoComplete="new-password"
-          className="input"
-        />
-      </div>
-      <div>
-        <label htmlFor="confirmPassword" className="label">
-          {strings.confirmPassword}
-        </label>
-        <input
-          id="confirmPassword"
-          name="confirmPassword"
-          type="password"
-          required
-          minLength={8}
-          autoComplete="new-password"
-          className="input"
-        />
-      </div>
+      <PasswordField
+        id="password"
+        name="password"
+        label={strings.password}
+        autoComplete="new-password"
+        minLength={8}
+        showLabel={strings.showPassword}
+        hideLabel={strings.hidePassword}
+      />
+      <PasswordField
+        id="confirmPassword"
+        name="confirmPassword"
+        label={strings.confirmPassword}
+        autoComplete="new-password"
+        minLength={8}
+        showLabel={strings.showPassword}
+        hideLabel={strings.hidePassword}
+      />
 
       {state.error && <Alert kind="error">{state.error}</Alert>}
 
@@ -210,34 +201,24 @@ export function ResetPasswordForm({ strings, token }: { strings: AuthStrings; to
   return (
     <form action={formAction} className="mt-8 space-y-4">
       <input type="hidden" name="token" value={token} />
-      <div>
-        <label htmlFor="password" className="label">
-          {strings.password}
-        </label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          required
-          minLength={8}
-          autoComplete="new-password"
-          className="input"
-        />
-      </div>
-      <div>
-        <label htmlFor="confirmPassword" className="label">
-          {strings.confirmPassword}
-        </label>
-        <input
-          id="confirmPassword"
-          name="confirmPassword"
-          type="password"
-          required
-          minLength={8}
-          autoComplete="new-password"
-          className="input"
-        />
-      </div>
+      <PasswordField
+        id="password"
+        name="password"
+        label={strings.password}
+        autoComplete="new-password"
+        minLength={8}
+        showLabel={strings.showPassword}
+        hideLabel={strings.hidePassword}
+      />
+      <PasswordField
+        id="confirmPassword"
+        name="confirmPassword"
+        label={strings.confirmPassword}
+        autoComplete="new-password"
+        minLength={8}
+        showLabel={strings.showPassword}
+        hideLabel={strings.hidePassword}
+      />
 
       {state.error && <Alert kind="error">{state.error}</Alert>}
       {state.ok && state.message && (

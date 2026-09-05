@@ -51,6 +51,8 @@ export default async function ProfilePage() {
           confirmPassword: t.common.confirmPassword,
           save: t.common.save,
           saving: t.common.saving,
+          showPassword: t.auth.showPassword,
+          hidePassword: t.auth.hidePassword,
         }}
       />
     </div>

@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { getI18n, format } from '@/i18n';
 import { requireUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import { CheckIcon, CloseIcon } from '@/components/Icons';
+import { CheckIcon, CloseIcon, InfoIcon } from '@/components/Icons';
 import { formatPrice, formatDate } from '@/lib/utils';
 
 type SearchParams = Promise<{ ref?: string; state?: string }>;
@@ -29,6 +29,7 @@ export default async function CheckoutStatusPage({ searchParams }: { searchParam
   if (!payment || payment.userId !== user.id) redirect('/dashboard');
 
   const success = payment.status === 'PAID' && state !== 'failed';
+  const sandbox = payment.provider === 'SANDBOX';
 
   return (
     <div className="bg-ink-50/60 py-12 sm:py-20">
@@ -42,12 +43,25 @@ export default async function CheckoutStatusPage({ searchParams }: { searchParam
             {success ? <CheckIcon width={28} height={28} /> : <CloseIcon width={28} height={28} />}
           </span>
 
+          {sandbox && (
+            <p className="badge mx-auto mt-5 w-fit bg-amber-100 text-amber-800">
+              {t.checkout.sandboxBadge}
+            </p>
+          )}
+
           <h1 className="mt-6 font-display text-2xl font-extrabold sm:text-3xl">
             {success ? t.checkout.successTitle : t.checkout.failedTitle}
           </h1>
           <p className="mt-3 text-ink-600">
             {success ? format(t.checkout.successBody, { ref: payment.reference }) : t.checkout.failedBody}
           </p>
+
+          {sandbox && (
+            <p className="mx-auto mt-4 flex max-w-md items-start gap-2 rounded-xl bg-amber-50 px-4 py-3 text-start text-xs leading-relaxed text-amber-900">
+              <InfoIcon width={15} height={15} className="mt-0.5 shrink-0" />
+              {t.checkout.sandboxStatusNote}
+            </p>
+          )}
 
           <dl className="mx-auto mt-8 max-w-sm space-y-2.5 rounded-xl bg-ink-50 p-5 text-start text-sm">
             <div className="flex justify-between gap-4">

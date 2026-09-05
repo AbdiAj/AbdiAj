@@ -51,7 +51,7 @@ export default async function InstructorsPage() {
               );
               return (
                 <Reveal key={instructor.id} delay={index * 60} className="h-full">
-                  <article className="flex h-full flex-col rounded-2xl border border-ink-100 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
+                  <article className="card-hover group flex h-full flex-col rounded-2xl border border-ink-100 bg-white p-6 shadow-card">
                     <div className="flex items-center gap-4">
                       <Avatar
                         name={instructor.user.name}

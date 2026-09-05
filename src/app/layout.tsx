@@ -85,6 +85,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/*
+          The App Router applies this once for every route, so the Pages-Router-only
+          warning about per-page fonts does not apply. Every family also declares a
+          system fallback in globals.css, so the UI stays correct if the CDN is blocked.
+        */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"

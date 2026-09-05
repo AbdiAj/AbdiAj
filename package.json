@@ -15,7 +15,8 @@
     "db:studio": "prisma studio",
     "postinstall": "prisma generate",
     "assets": "node scripts/generate-assets.mjs",
-    "test:e2e": "node scripts/e2e.mjs"
+    "test:e2e": "node scripts/e2e.mjs",
+    "assets:video": "node scripts/generate-sample-video.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -35,6 +36,8 @@
     "@types/react": "19.1.4",
     "@types/react-dom": "19.1.5",
     "autoprefixer": "10.4.21",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.3.2",
     "playwright": "^1.63.0",
     "postcss": "8.5.3",
     "prisma": "6.7.0",

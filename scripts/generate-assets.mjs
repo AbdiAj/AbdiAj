@@ -20,6 +20,12 @@ const covers = [
   { slug: 'python-programming', label: 'Programming', from: '#1e293b', to: '#0ea5e9', glyph: 'code' },
   { slug: 'social-media-content', label: 'Content Creation', from: '#be123c', to: '#fb7185', glyph: 'design' },
   { slug: 'excel-for-business', label: 'Data & Excel', from: '#166534', to: '#4ade80', glyph: 'chart' },
+  { slug: 'html-css-complete', label: 'HTML & CSS', from: '#c2410c', to: '#fb923c', glyph: 'code' },
+  { slug: 'javascript-from-zero', label: 'JavaScript', from: '#a16207', to: '#facc15', glyph: 'code' },
+  { slug: 'backend-development-node', label: 'Backend Development', from: '#065f46', to: '#10b981', glyph: 'device' },
+  { slug: 'programming-fundamentals', label: 'Programming Basics', from: '#3730a3', to: '#818cf8', glyph: 'code' },
+  { slug: 'ui-ux-design-essentials', label: 'UI/UX Design', from: '#9d174d', to: '#f472b6', glyph: 'design' },
+  { slug: 'seo-fundamentals', label: 'SEO', from: '#155e75', to: '#22d3ee', glyph: 'chart' },
   { slug: 'lesson-poster', label: 'Baro Academy', from: '#1f47e0', to: '#0f172a', glyph: 'play' },
 ];
 

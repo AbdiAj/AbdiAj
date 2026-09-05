@@ -157,7 +157,9 @@ export async function submitQuizAction(
   const chosen: Record<string, string> = {};
   for (const question of quiz.questions) {
     const value = formData.get(`q_${question.id}`);
-    if (!value) return { ok: false, error: t.quiz.answerAll };
+    if (!value || String(value).trim().length === 0) {
+      return { ok: false, error: t.quiz.answerAll };
+    }
     chosen[question.id] = String(value);
   }
 

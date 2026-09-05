@@ -10,12 +10,14 @@ export default function Reveal({
   delay = 0,
   as: Tag = 'div',
   id,
+  variant = 'up',
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
-  as?: 'div' | 'section' | 'li' | 'article';
+  as?: 'div' | 'section' | 'li' | 'article' | 'ol';
   id?: string;
+  variant?: 'up' | 'left' | 'right' | 'scale';
 }) {
   const ref = useRef<HTMLElement | null>(null);
 
@@ -44,7 +46,21 @@ export default function Reveal({
   }, [delay]);
 
   return (
-    <Tag ref={ref as never} id={id} className={cn('reveal min-w-0', className)}>
+    <Tag
+      ref={ref as never}
+      id={id}
+      className={cn(
+        'min-w-0',
+        variant === 'left'
+          ? 'reveal-left'
+          : variant === 'right'
+            ? 'reveal-right'
+            : variant === 'scale'
+              ? 'reveal-scale'
+              : 'reveal',
+        className,
+      )}
+    >
       {children}
     </Tag>
   );

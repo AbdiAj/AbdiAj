@@ -17,6 +17,7 @@ export default function ContactForm({
     message: string;
     send: string;
     loading: string;
+    sentNote: string;
   };
   defaults?: { name?: string; email?: string };
 }) {
@@ -29,6 +30,9 @@ export default function ContactForm({
           <CheckIcon width={22} height={22} />
         </span>
         <p className="mt-4 font-semibold text-emerald-900">{state.message}</p>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-emerald-800">
+          {strings.sentNote}
+        </p>
       </div>
     );
   }

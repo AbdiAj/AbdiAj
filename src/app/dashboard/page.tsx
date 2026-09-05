@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { getI18n } from '@/i18n';
+import { getI18n, format } from '@/i18n';
 import { requireUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import EnrolledCourseCard from '@/components/EnrolledCourseCard';
 import ProgressBar from '@/components/ProgressBar';
+import ActivityFeed, { type ActivityItem } from '@/components/ActivityFeed';
 import { BookIcon, AwardIcon, QuizIcon, ClockIcon, CheckIcon, PlayIcon } from '@/components/Icons';
-import { formatNumber } from '@/lib/utils';
+import { formatNumber, formatDate } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,6 +36,21 @@ export default async function DashboardPage() {
     prisma.lessonProgress.aggregate({ where: { userId: user.id }, _sum: { secondsSpent: true } }),
   ]);
 
+  const [recentLessons, recentAttempts] = await Promise.all([
+    prisma.lessonProgress.findMany({
+      where: { userId: user.id, completed: true },
+      orderBy: { completedAt: 'desc' },
+      take: 6,
+      include: { lesson: { select: { title: true, slug: true, course: { select: { slug: true } } } } },
+    }),
+    prisma.quizAttempt.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: 'desc' },
+      take: 4,
+      include: { quiz: { select: { id: true, title: true } } },
+    }),
+  ]);
+
   const completedPerCourse = await prisma.lessonProgress.groupBy({
     by: ['lessonId'],
     where: { userId: user.id, completed: true },
@@ -61,6 +77,44 @@ export default async function DashboardPage() {
   );
   const continueWith = inProgress[0] ?? enrollments[0];
   const hours = Math.round(((secondsSpent._sum.secondsSpent ?? 0) / 3600) * 10) / 10;
+
+  const activity: ActivityItem[] = [
+    ...recentLessons.map((row) => ({
+      id: `lesson-${row.id}`,
+      kind: 'lesson' as const,
+      text: format(t.dashboard.activityLesson, { title: row.lesson.title }),
+      href: `/learn/${row.lesson.course.slug}/${row.lesson.slug}`,
+      at: formatDate(row.completedAt ?? row.updatedAt, locale),
+      sortKey: (row.completedAt ?? row.updatedAt).getTime(),
+    })),
+    ...recentAttempts.map((row) => ({
+      id: `quiz-${row.id}`,
+      kind: 'quiz' as const,
+      text: format(t.dashboard.activityQuiz, { score: row.score, title: row.quiz.title }),
+      href: `/quiz/${row.quiz.id}/result/${row.id}`,
+      at: formatDate(row.createdAt, locale),
+      sortKey: row.createdAt.getTime(),
+    })),
+    ...certificates.map((row) => ({
+      id: `cert-${row.id}`,
+      kind: 'certificate' as const,
+      text: format(t.dashboard.activityCertificate, { title: row.courseTitle }),
+      href: `/certificates/${row.certificateId}`,
+      at: formatDate(row.issuedAt, locale),
+      sortKey: row.issuedAt.getTime(),
+    })),
+    ...enrollments.map((row) => ({
+      id: `enroll-${row.id}`,
+      kind: 'enrolled' as const,
+      text: format(t.dashboard.activityEnrolled, { title: row.course.title }),
+      href: `/learn/${row.course.slug}`,
+      at: formatDate(row.createdAt, locale),
+      sortKey: row.createdAt.getTime(),
+    })),
+  ]
+    .sort((a, b) => b.sortKey - a.sortKey)
+    .slice(0, 8)
+    .map(({ sortKey: _sortKey, ...item }) => item);
 
   const stats = [
     {
@@ -210,22 +264,30 @@ export default async function DashboardPage() {
         </section>
       )}
 
-      {inProgress.length > 0 && (
-        <section className="rounded-2xl border border-ink-100 bg-white p-6 shadow-card">
-          <h2 className="text-lg font-bold">{t.common.progress}</h2>
-          <ul className="mt-4 space-y-4">
-            {inProgress.map((enrollment) => (
-              <li key={enrollment.id}>
-                <ProgressBar
-                  value={enrollment.progressPct}
-                  showLabel
-                  label={enrollment.course.title}
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <ActivityFeed
+          items={activity}
+          title={t.dashboard.recentActivity}
+          empty={t.dashboard.emptyActivity}
+        />
+
+        {inProgress.length > 0 && (
+          <section className="rounded-2xl border border-ink-100 bg-white p-6 shadow-card">
+            <h2 className="text-lg font-bold">{t.common.progress}</h2>
+            <ul className="mt-4 space-y-4">
+              {inProgress.map((enrollment) => (
+                <li key={enrollment.id}>
+                  <ProgressBar
+                    value={enrollment.progressPct}
+                    showLabel
+                    label={enrollment.course.title}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
     </div>
   );
 }

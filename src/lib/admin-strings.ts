@@ -44,4 +44,10 @@ export const THUMBNAILS = [
   '/courses/python-programming.svg',
   '/courses/social-media-content.svg',
   '/courses/excel-for-business.svg',
+  '/courses/html-css-complete.svg',
+  '/courses/javascript-from-zero.svg',
+  '/courses/backend-development-node.svg',
+  '/courses/programming-fundamentals.svg',
+  '/courses/ui-ux-design-essentials.svg',
+  '/courses/seo-fundamentals.svg',
 ];

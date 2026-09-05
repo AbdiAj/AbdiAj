@@ -28,7 +28,7 @@ export default function CourseCard({
   return (
     <article
       className={cn(
-        'group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift',
+        'card-hover group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card',
         className,
       )}
     >
@@ -38,7 +38,7 @@ export default function CourseCard({
           alt={course.title}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="media-zoom object-cover"
           priority={priority}
           loading={priority ? undefined : 'lazy'}
         />
@@ -73,7 +73,7 @@ export default function CourseCard({
           </span>
         </div>
 
-        <h3 className="mt-3 line-clamp-2 text-base font-bold leading-snug text-ink-900">
+        <h3 className="mt-3 line-clamp-2 text-base font-bold leading-snug text-ink-900 transition-colors duration-200 group-hover:text-brand-700">
           <Link href={`/courses/${course.slug}`} className="transition-colors hover:text-brand-700">
             {course.title}
           </Link>

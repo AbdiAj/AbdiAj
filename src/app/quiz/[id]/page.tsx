@@ -110,8 +110,14 @@ export default async function QuizPage({ params }: { params: Params }) {
             strings={{
               submit: t.quiz.submitQuiz,
               submitting: t.common.loading,
-              answered: t.common.completed.toLowerCase(),
-              of: '/',
+              previous: t.common.previous,
+              next: t.common.next,
+              questionOf: t.quiz.questionOf,
+              answered: t.quiz.answered,
+              reviewAnswers: t.quiz.reviewAnswers,
+              unanswered: t.quiz.unanswered,
+              goToQuestion: t.quiz.goToQuestion,
+              finish: t.quiz.finish,
             }}
           />
         </div>

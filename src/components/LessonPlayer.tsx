@@ -1,11 +1,18 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { PlayIcon, FileIcon } from './Icons';
+import VideoPlayer, { type VideoPlayerStrings } from './VideoPlayer';
+import { FileIcon, InfoIcon } from './Icons';
+
+export type LessonPlayerStrings = VideoPlayerStrings & {
+  sampleNotice: string;
+  readingLesson: string;
+  noVideoYet: string;
+};
 
 /**
- * Renders the lesson video when the lesson has one, and the written lesson otherwise.
- * Playback position is remembered per lesson in the browser so learners can resume.
+ * Renders a lesson: the video player when the lesson has a video, and the written
+ * lesson body underneath. Lessons without a video show the reading view only —
+ * no placeholder player and no fabricated media source.
  */
 export default function LessonPlayer({
   lessonId,
@@ -13,80 +20,57 @@ export default function LessonPlayer({
   videoUrl,
   poster,
   content,
-  labels,
+  strings,
+  durationLabel,
 }: {
   lessonId: string;
   title: string;
   videoUrl: string | null;
   poster: string;
   content: string | null;
-  labels: { transcript: string };
+  strings: LessonPlayerStrings;
+  durationLabel: string;
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [error, setError] = useState(false);
-  const storageKey = `baro:lesson:${lessonId}:t`;
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    try {
-      const saved = Number(window.localStorage.getItem(storageKey));
-      if (saved > 0 && Number.isFinite(saved)) video.currentTime = saved;
-    } catch {
-      /* storage unavailable — playback still works */
-    }
-
-    let last = 0;
-    function onTimeUpdate() {
-      if (!video) return;
-      if (video.currentTime - last < 5) return;
-      last = video.currentTime;
-      try {
-        window.localStorage.setItem(storageKey, String(video.currentTime));
-      } catch {
-        /* ignore */
-      }
-    }
-
-    video.addEventListener('timeupdate', onTimeUpdate);
-    return () => video.removeEventListener('timeupdate', onTimeUpdate);
-  }, [storageKey]);
-
-  const showVideo = Boolean(videoUrl) && !error;
+  const isSampleClip = Boolean(videoUrl?.startsWith('/media/'));
 
   return (
     <div>
-      {showVideo ? (
-        <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black shadow-lift">
-          {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-          <video
-            ref={videoRef}
-            src={videoUrl ?? undefined}
+      {videoUrl ? (
+        <>
+          <VideoPlayer
+            src={videoUrl}
             poster={poster}
-            controls
-            preload="metadata"
-            playsInline
-            onError={() => setError(true)}
-            className="h-full w-full"
-          >
-            {title}
-          </video>
-        </div>
+            title={title}
+            storageKey={lessonId}
+            strings={strings}
+          />
+          {isSampleClip && (
+            <p className="mt-2.5 flex items-start gap-2 text-xs text-ink-500">
+              <InfoIcon width={14} height={14} className="mt-0.5 shrink-0 text-ink-400" />
+              {strings.sampleNotice}
+            </p>
+          )}
+        </>
       ) : (
-        <div className="relative overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card">
+        <div className="overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card">
           <div
             className="flex items-center gap-4 px-6 py-5 text-white"
             style={{ background: 'linear-gradient(135deg,#1f47e0 0%,#0f172a 100%)' }}
           >
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/15">
-              {videoUrl ? <PlayIcon width={18} height={18} /> : <FileIcon width={18} height={18} />}
+              <FileIcon width={18} height={18} />
             </span>
             <div className="min-w-0">
-              <p className="text-xs uppercase tracking-wide text-brand-200">{labels.transcript}</p>
+              <p className="text-xs uppercase tracking-wide text-brand-200">
+                {strings.readingLesson} · {durationLabel}
+              </p>
               <h2 className="truncate text-lg font-bold">{title}</h2>
             </div>
           </div>
+          <p className="flex items-start gap-2 border-t border-ink-100 bg-ink-50/70 px-6 py-3 text-xs text-ink-500">
+            <InfoIcon width={14} height={14} className="mt-0.5 shrink-0 text-ink-400" />
+            {strings.noVideoYet}
+          </p>
         </div>
       )}
 

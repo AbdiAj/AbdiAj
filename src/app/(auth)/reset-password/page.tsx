@@ -49,6 +49,8 @@ export default async function ResetPasswordPage({ searchParams }: { searchParams
           signIn: t.auth.signIn,
           orContinue: t.auth.orContinue,
           devLinkNote: t.auth.devLinkNote,
+          showPassword: t.auth.showPassword,
+          hidePassword: t.auth.hidePassword,
           loading: t.common.loading,
         }}
       />

@@ -114,6 +114,33 @@ async function main() {
     return `${count} results`;
   });
 
+  await check('New course tracks are published', async () => {
+    const slugs = [
+      'html-css-complete',
+      'javascript-from-zero',
+      'backend-development-node',
+      'programming-fundamentals',
+      'ui-ux-design-essentials',
+      'seo-fundamentals',
+    ];
+    const missing = [];
+    for (const slug of slugs) {
+      const response = await page.request.get(`${BASE}/courses/${slug}`);
+      if (response.status() !== 200) missing.push(`${slug} -> ${response.status()}`);
+    }
+    if (missing.length > 0) throw new Error(missing.join(', '));
+    return `${slugs.length} new courses reachable`;
+  });
+
+  await check('Statistics are labelled as demo data', async () => {
+    await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+    const body = await page.locator('body').textContent();
+    if (!/Demo catalogue|Liis tijaabo|كتالوج تجريبي/i.test(body ?? '')) {
+      throw new Error('home statistics are not marked as demo data');
+    }
+    return 'demo data disclosed';
+  });
+
   await check('Language switcher changes the interface', async () => {
     await page.goto(`${BASE}/`);
     await page.locator('button[aria-haspopup="menu"]').first().click();
@@ -254,6 +281,8 @@ async function main() {
 
   group('Quizzes');
 
+  let quizHrefForNav = '';
+
   await check('Quiz submission is graded with feedback', async () => {
     // Quizzes are attached to specific lessons; walk the course page curriculum to find one.
     await page.goto(`${BASE}/courses/web-development-fundamentals`, { waitUntil: 'networkidle' });
@@ -276,21 +305,29 @@ async function main() {
       }
     }
     if (!quizHref) throw new Error('no quiz link found in any lesson');
+    quizHrefForNav = quizHref;
 
     await page.goto(`${BASE}${quizHref}`, { waitUntil: 'networkidle' });
     await page.waitForSelector('fieldset', { timeout: 20000 });
-    const questions = await page.locator('fieldset').count();
-    if (questions === 0) throw new Error('no questions rendered');
-    for (let index = 0; index < questions; index += 1) {
-      await page.locator('fieldset').nth(index).locator('input[type="radio"]').first().check();
+
+    // The quiz is a stepper: one question per screen, then a review step.
+    const steps = await page.locator('button[aria-label^="Go to question"], button[aria-label^="U gudub"]').count();
+    if (steps === 0) throw new Error('question navigator missing');
+
+    for (let index = 0; index < steps; index += 1) {
+      await page.locator('fieldset input[type="radio"]').first().check();
+      await page.locator('button:has-text("Next"), button:has-text("Xiga"), button:has-text("Review and submit"), button:has-text("Dib u eeg oo gudbi")').first().click();
+      await page.waitForTimeout(150);
     }
+
+    await page.waitForSelector('button[type="submit"]:not([disabled])', { timeout: 10000 });
     await Promise.all([
       page.waitForURL(/\/quiz\/.+\/result\//, { timeout: 25000 }),
-      page.locator('form:has(fieldset) button[type="submit"]').click(),
+      page.locator('form button[type="submit"]').click(),
     ]);
     const feedback = await page.locator('article').count();
     if (feedback === 0) throw new Error('no per-question feedback');
-    return `${questions} questions, ${feedback} reviewed`;
+    return `${steps} questions stepped, ${feedback} reviewed`;
   });
 
   await check('Retake link returns to the quiz', async () => {
@@ -300,6 +337,77 @@ async function main() {
     ]);
     await page.waitForSelector('fieldset', { timeout: 20000 });
     return 'retake works';
+  });
+
+  await check('Quiz stepper supports going back', async () => {
+    await page.goto(`${BASE}${quizHrefForNav}`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('fieldset', { timeout: 20000 });
+    const first = await page.locator('fieldset p').first().textContent();
+    await page.locator('fieldset input[type="radio"]').first().check();
+    await page.locator('button:has-text("Next"), button:has-text("Xiga")').first().click();
+    await page.waitForTimeout(250);
+    const second = await page.locator('fieldset p').first().textContent();
+    if (first === second) throw new Error('Next did not advance the question');
+    await page.locator('button:has-text("Previous"), button:has-text("Hore")').first().click();
+    await page.waitForTimeout(250);
+    const back = await page.locator('fieldset p').first().textContent();
+    if (back !== first) throw new Error('Previous did not return to question 1');
+    return 'next and previous both work';
+  });
+
+  group('Video player');
+
+  await check('Sample lesson video loads and plays', async () => {
+    await page.goto(`${BASE}/learn/web-development-fundamentals/1-soo-dhawoow-sida-koorsadu-u-shaqeyso`, {
+      waitUntil: 'networkidle',
+    });
+    const video = page.locator('video');
+    if ((await video.count()) === 0) throw new Error('no video element on the preview lesson');
+
+    const state = await video.first().evaluate(async (element) => {
+      const media = element;
+      if (media.readyState < 1) {
+        await new Promise((resolve) => {
+          media.addEventListener('loadedmetadata', resolve, { once: true });
+          setTimeout(resolve, 8000);
+        });
+      }
+      media.muted = true;
+      await media.play().catch(() => {});
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      return {
+        duration: media.duration,
+        width: media.videoWidth,
+        played: media.currentTime > 0,
+        error: media.error ? media.error.code : null,
+      };
+    });
+
+    if (state.error) throw new Error(`media error code ${state.error}`);
+    if (!(state.duration > 1)) throw new Error(`bad duration ${state.duration}`);
+    if (!state.played) throw new Error('video did not advance');
+    return `${state.width}px wide, ${state.duration.toFixed(1)}s, playing`;
+  });
+
+  await check('Player controls are present and labelled', async () => {
+    const labels = await page.locator('[role="region"] button[aria-label]').evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('aria-label')),
+    );
+    const sliders = await page.locator('[role="region"] input[type="range"]').count();
+    if (labels.length < 3) throw new Error(`only ${labels.length} labelled controls`);
+    if (sliders < 2) throw new Error('seek and volume sliders missing');
+    return `${labels.length} controls, ${sliders} sliders`;
+  });
+
+  await check('Lessons without video show the reading view, not a broken player', async () => {
+    await page.goto(`${BASE}/learn/web-development-fundamentals/4-html-qaab-dhismeedka-bogga`, {
+      waitUntil: 'networkidle',
+    });
+    const videos = await page.locator('video').count();
+    const body = await page.locator('#main').textContent();
+    if (videos > 0) throw new Error('a video element was rendered without a source');
+    if (!body || body.length < 200) throw new Error('written lesson body missing');
+    return 'reading view rendered';
   });
 
   group('Course completion and certificate');
@@ -437,6 +545,15 @@ async function main() {
         .click(),
     ]);
     return page.url().replace(BASE, '');
+  });
+
+  await check('Checkout is labelled as sandbox and takes no real payment', async () => {
+    const body = await page.locator('body').textContent();
+    if (!/Sandbox|tijaabo|تجريبي/i.test(body ?? '')) throw new Error('no sandbox label on checkout');
+    if (!/no real payment|Lacag dhab ah lagama|لا يتم تحصيل/i.test(body ?? '')) {
+      throw new Error('checkout does not state that no money is taken');
+    }
+    return 'sandbox disclosed';
   });
 
   await check('Failed payment shows the failure page', async () => {

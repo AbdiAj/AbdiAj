@@ -122,8 +122,9 @@ export default function Header({
             <Link
               key={link.href}
               href={link.href}
+              aria-current={isActive(link.href) ? 'page' : undefined}
               className={cn(
-                'relative rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200',
+                'group relative rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200',
                 isActive(link.href)
                   ? 'text-brand-700'
                   : 'text-ink-600 hover:bg-ink-50 hover:text-brand-700',
@@ -131,9 +132,13 @@ export default function Header({
             >
               {link.label}
               <span
+                aria-hidden="true"
                 className={cn(
-                  'absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-600 transition-all duration-300',
-                  isActive(link.href) ? 'opacity-100' : 'opacity-0',
+                  'absolute -bottom-0.5 start-1/2 h-0.5 -translate-x-1/2 rounded-full bg-brand-600',
+                  'transition-[width,opacity] duration-300 ease-[cubic-bezier(.22,1,.36,1)] rtl:translate-x-1/2',
+                  isActive(link.href)
+                    ? 'w-[calc(100%-1.5rem)] opacity-100'
+                    : 'w-0 opacity-0 group-hover:w-[calc(100%-1.5rem)] group-hover:opacity-60',
                 )}
               />
             </Link>
@@ -230,14 +235,18 @@ export default function Header({
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive(link.href) ? 'page' : undefined}
                 className={cn(
-                  'rounded-lg px-3 py-2.5 text-sm font-medium transition',
+                  'flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition duration-200',
                   isActive(link.href)
-                    ? 'bg-brand-50 text-brand-700'
-                    : 'text-ink-700 hover:bg-ink-50',
+                    ? 'bg-brand-50 font-semibold text-brand-700'
+                    : 'text-ink-700 hover:bg-ink-50 hover:ps-4',
                 )}
               >
                 {link.label}
+                {isActive(link.href) && (
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-600" />
+                )}
               </Link>
             ))}
             {!user && (

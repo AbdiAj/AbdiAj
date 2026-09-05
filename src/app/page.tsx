@@ -26,6 +26,8 @@ import {
   CheckIcon,
   ChevronRight,
   StarIcon,
+  InfoIcon,
+  ArrowRightIcon,
 } from '@/components/Icons';
 
 export const metadata: Metadata = {
@@ -184,22 +186,28 @@ export default async function HomePage() {
                 <Reveal key={category.id} delay={index * 50}>
                   <Link
                     href={`/courses?category=${category.slug}`}
-                    className="group flex h-full flex-col rounded-2xl border border-ink-100 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift"
+                    className="card-hover group flex h-full flex-col rounded-2xl border border-ink-100 bg-white p-6 shadow-card"
                   >
                     <span
-                      className="grid h-12 w-12 place-items-center rounded-xl text-white"
+                      className="icon-hover grid h-12 w-12 place-items-center rounded-xl text-white"
                       style={{ backgroundColor: category.color }}
                     >
                       <BookIcon width={22} height={22} />
                     </span>
-                    <h3 className="mt-4 text-base font-bold text-ink-900 group-hover:text-brand-700">
+                    <h3 className="mt-4 text-base font-bold text-ink-900 transition-colors duration-200 group-hover:text-brand-700">
                       {name}
                     </h3>
                     <p className="mt-2 line-clamp-2 flex-1 text-sm text-ink-500">
                       {category.description}
                     </p>
-                    <span className="mt-4 text-sm font-semibold text-brand-600">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600">
                       {category._count.courses} {t.common.courses}
+                      <ChevronRight
+                        width={15}
+                        height={15}
+                        aria-hidden="true"
+                        className="transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                      />
                     </span>
                   </Link>
                 </Reveal>
@@ -239,6 +247,10 @@ export default async function HomePage() {
           <Reveal className="text-center">
             <h2 className="font-display text-2xl font-bold sm:text-3xl">{t.home.statsTitle}</h2>
             <p className="mx-auto mt-3 max-w-2xl text-brand-100">{t.home.statsSubtitle}</p>
+            <p className="badge mx-auto mt-4 w-fit bg-white/15 text-white">
+              <InfoIcon width={13} height={13} />
+              {t.home.demoBadge}
+            </p>
           </Reveal>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -251,13 +263,16 @@ export default async function HomePage() {
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-6 text-center backdrop-blur">
                   <p className="font-display text-3xl font-extrabold sm:text-4xl">
                     {formatNumber(stat.value, locale)}
-                    <span className="text-accent-300">+</span>
                   </p>
                   <p className="mt-1.5 text-sm text-brand-100">{stat.label}</p>
                 </div>
               </Reveal>
             ))}
           </div>
+
+          <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-brand-200">
+            {t.home.demoStatsNote}
+          </p>
         </div>
       </section>
 
@@ -288,7 +303,7 @@ export default async function HomePage() {
                 <Reveal key={instructor.id} delay={index * 60}>
                   <Link
                     href={`/instructors/${instructor.slug}`}
-                    className="group flex h-full flex-col items-center rounded-2xl border border-ink-100 bg-white p-6 text-center shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift"
+                    className="card-hover group flex h-full flex-col items-center rounded-2xl border border-ink-100 bg-white p-6 text-center shadow-card"
                   >
                     <Avatar
                       name={instructor.user.name}
@@ -322,6 +337,10 @@ export default async function HomePage() {
             <Reveal className="text-center">
               <h2 className="section-title">{t.home.testimonialsTitle}</h2>
               <p className="section-subtitle mx-auto text-center">{t.home.testimonialsSubtitle}</p>
+              <p className="badge mx-auto mt-4 w-fit bg-ink-100 text-ink-600">
+                <InfoIcon width={13} height={13} />
+                {t.home.demoTestimonialsNote}
+              </p>
             </Reveal>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -376,6 +395,43 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* How learning works */}
+      <section className="section border-t border-ink-100 bg-ink-50/60">
+        <div className="container-page">
+          <Reveal className="text-center">
+            <h2 className="section-title">{t.home.howTitle}</h2>
+            <p className="section-subtitle mx-auto text-center">{t.home.howSubtitle}</p>
+          </Reveal>
+
+          <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: t.home.how1Title, body: t.home.how1Body },
+              { title: t.home.how2Title, body: t.home.how2Body },
+              { title: t.home.how3Title, body: t.home.how3Body },
+              { title: t.home.how4Title, body: t.home.how4Body },
+            ].map((step, index) => (
+              <Reveal key={step.title} delay={index * 60} as="li" className="h-full list-none">
+                <div className="relative h-full rounded-2xl border border-ink-100 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 font-display text-base font-bold text-white">
+                    {index + 1}
+                  </span>
+                  <h3 className="mt-4 text-base font-bold">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-500">{step.body}</p>
+                  {index < 3 && (
+                    <ArrowRightIcon
+                      width={18}
+                      height={18}
+                      aria-hidden="true"
+                      className="absolute -end-3 top-1/2 hidden -translate-y-1/2 text-ink-300 rtl:rotate-180 lg:block"
+                    />
+                  )}
+                </div>
+              </Reveal>
+            ))}
+          </ol>
         </div>
       </section>
 

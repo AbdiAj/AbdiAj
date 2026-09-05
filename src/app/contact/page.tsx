@@ -78,6 +78,7 @@ export default async function ContactPage() {
                   message: t.common.message,
                   send: t.common.send,
                   loading: t.common.loading,
+                  sentNote: t.contact.sentNote,
                 }}
               />
             </div>

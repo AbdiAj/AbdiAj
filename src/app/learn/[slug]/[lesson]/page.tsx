@@ -107,7 +107,7 @@ export default async function LessonPage({ params }: { params: Params }) {
         />
       </aside>
 
-      <main className="order-1 min-w-0 px-4 py-6 sm:px-6 lg:order-2 lg:px-10 lg:py-8">
+      <div className="order-1 min-w-0 px-4 py-6 sm:px-6 lg:order-2 lg:px-10 lg:py-8">
         <p className="text-xs font-medium uppercase tracking-wide text-ink-400">
           {format(t.player.lessonOf, { current: index + 1, total: course.lessons.length })} ·{' '}
           {lesson.section}
@@ -124,7 +124,8 @@ export default async function LessonPage({ params }: { params: Params }) {
             videoUrl={lesson.videoUrl}
             poster={course.thumbnail}
             content={lesson.content}
-            labels={{ transcript: t.player.transcript }}
+            durationLabel={`${lesson.durationMin} ${t.common.minutes}`}
+            strings={{ ...t.video }}
           />
         </div>
 
@@ -275,7 +276,7 @@ export default async function LessonPage({ params }: { params: Params }) {
             )}
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

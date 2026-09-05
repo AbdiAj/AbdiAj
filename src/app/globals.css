@@ -30,6 +30,13 @@
 
   :focus-visible {
     @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white;
+    border-radius: 0.5rem;
+  }
+
+  /* Never let a hover-only cue be the sole signal — keyboard users see the same. */
+  a:focus-visible .icon-hover,
+  button:focus-visible .icon-hover {
+    transform: scale(1.1);
   }
 
   [dir='rtl'] body {
@@ -47,24 +54,44 @@
   }
 
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold
-           transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply relative inline-flex select-none items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3
+           text-sm font-semibold transition-[transform,box-shadow,background-color,color,border-color]
+           duration-[250ms] ease-[cubic-bezier(.22,1,.36,1)] disabled:cursor-not-allowed
+           disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:scale-100;
+  }
+
+  /* Soft shine that sweeps once on hover — subtle, never flashing. */
+  .btn-primary::after,
+  .btn-accent::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 -translate-x-full opacity-0;
+    background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+    transition: transform 700ms ease, opacity 200ms ease;
+  }
+
+  .btn-primary:hover::after,
+  .btn-accent:hover::after {
+    @apply translate-x-full opacity-100;
   }
 
   .btn-primary {
-    @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700 hover:shadow-lift active:translate-y-px;
+    @apply btn bg-brand-600 text-white shadow-sm hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-brand-700
+           hover:shadow-lift active:translate-y-0 active:scale-[0.99];
   }
 
   .btn-secondary {
-    @apply btn border border-ink-200 bg-white text-ink-800 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700;
+    @apply btn border border-ink-200 bg-white text-ink-800 hover:-translate-y-0.5 hover:scale-[1.02]
+           hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 hover:shadow-card
+           active:translate-y-0 active:scale-[0.99];
   }
 
   .btn-accent {
-    @apply btn bg-accent-500 text-white shadow-sm hover:bg-accent-600 active:translate-y-px;
+    @apply btn bg-accent-500 text-white shadow-sm hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-accent-600
+           hover:shadow-lift active:translate-y-0 active:scale-[0.99];
   }
 
   .btn-ghost {
-    @apply btn text-ink-700 hover:bg-ink-50 hover:text-brand-700;
+    @apply btn text-ink-700 hover:bg-ink-50 hover:text-brand-700 active:scale-[0.99];
   }
 
   .btn-danger {
@@ -77,6 +104,30 @@
 
   .card {
     @apply rounded-2xl border border-ink-100 bg-white shadow-card;
+  }
+
+  /* Shared lift used by course, instructor and category cards. */
+  .card-hover {
+    @apply transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)]
+           hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift;
+  }
+
+  /* Media zoom inside a `group` card. */
+  .media-zoom {
+    @apply transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04];
+  }
+
+  /* Footer and inline links: colour plus an underline that grows from the start. */
+  /* inline-block is needed for the underline, so allow long values (emails, URLs)
+     to wrap instead of forcing the container wider than the viewport. */
+  .link-quiet {
+    @apply relative inline-block max-w-full break-words transition-colors duration-200
+           after:absolute after:-bottom-0.5 after:start-0 after:h-px after:w-0 after:bg-current
+           after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .icon-hover {
+    @apply transition-transform duration-200 group-hover:scale-110;
   }
 
   .input {
@@ -106,8 +157,9 @@
   }
 
   .link-underline {
-    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-0 after:bg-brand-600
-           after:transition-all after:duration-300 hover:after:w-full;
+    @apply relative after:absolute after:-bottom-0.5 after:start-1/2 after:h-0.5 after:w-0 after:-translate-x-1/2
+           after:rounded-full after:bg-brand-600 after:transition-all after:duration-300 hover:after:w-full
+           rtl:after:translate-x-1/2;
   }
 
   .prose-content p {
@@ -132,6 +184,31 @@
   }
 
   .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-22px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(22px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-left.is-visible,
+  .reveal-right.is-visible,
+  .reveal-scale.is-visible {
     opacity: 1;
     transform: none;
   }
@@ -164,9 +241,17 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .btn:hover,
+  .card-hover:hover {
+    transform: none !important;
   }
 }
 

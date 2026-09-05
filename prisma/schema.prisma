@@ -42,6 +42,8 @@ enum PaymentStatus {
 
 enum PaymentProvider {
   FREE
+  /** No real gateway configured: the checkout runs in clearly-labelled sandbox mode. */
+  SANDBOX
   STRIPE
   EVC_PLUS
   EDAHAB

@@ -6,6 +6,7 @@ import { getI18n } from '@/i18n';
 import { requireUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import CheckoutForm from '@/components/CheckoutForm';
+import { isSandboxMode } from '@/lib/payments';
 import { ChevronLeft, CheckIcon } from '@/components/Icons';
 import { formatPrice, formatDuration } from '@/lib/utils';
 
@@ -53,6 +54,7 @@ export default async function CourseCheckoutPage({ params }: { params: Params })
           <div className="rounded-2xl border border-ink-100 bg-white p-6 shadow-card sm:p-8">
             <CheckoutForm
               courseSlug={course.slug}
+              sandbox={isSandboxMode()}
               amountLabel={formatPrice(course.price, locale, t.common.free)}
               strings={{
                 paymentMethod: t.checkout.paymentMethod,
@@ -65,6 +67,10 @@ export default async function CourseCheckoutPage({ params }: { params: Params })
                 simulate: t.checkout.simulate,
                 simulateSuccess: t.checkout.simulateSuccess,
                 simulateFail: t.checkout.simulateFail,
+                sandboxBadge: t.checkout.sandboxBadge,
+                sandboxTitle: t.checkout.sandboxTitle,
+                sandboxBody: t.checkout.sandboxBody,
+                liveBadge: t.checkout.liveBadge,
               }}
             />
           </div>

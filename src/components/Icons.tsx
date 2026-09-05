@@ -129,3 +129,45 @@ export const FileIcon = (p: IconProps) => (
 export const QuizIcon = (p: IconProps) => (
   <Icon {...p} path="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
 );
+
+export const PauseIcon = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20" {...p}>
+    <path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" />
+  </svg>
+);
+export const PlayFilled = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20" {...p}>
+    <path d="M7 4.5v15l12-7.5-12-7.5z" />
+  </svg>
+);
+export const VolumeIcon = (p: IconProps) => (
+  <Icon {...p} path="M11 5 6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+);
+export const MutedIcon = (p: IconProps) => (
+  <Icon {...p} path="M11 5 6 9H3v6h3l5 4V5zM22 9l-6 6M16 9l6 6" />
+);
+export const FullscreenIcon = (p: IconProps) => (
+  <Icon {...p} path="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+);
+export const ExitFullscreenIcon = (p: IconProps) => (
+  <Icon {...p} path="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5" />
+);
+export const RewindIcon = (p: IconProps) => (
+  <Icon {...p} path="M11 19 3 12l8-7v14zM21 19l-8-7 8-7v14z" />
+);
+export const ForwardIcon = (p: IconProps) => (
+  <Icon {...p} path="M13 5l8 7-8 7V5zM3 5l8 7-8 7V5z" />
+);
+export const EyeIcon = (p: IconProps) => (
+  <Icon {...p} path="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7zM12 15a3 3 0 100-6 3 3 0 000 6z" />
+);
+export const EyeOffIcon = (p: IconProps) => (
+  <Icon
+    {...p}
+    path="M17.9 17.9A10.7 10.7 0 0112 20c-7 0-11-8-11-8a19.5 19.5 0 015.1-6M9.9 4.2A10.9 10.9 0 0112 4c7 0 11 8 11 8a19.4 19.4 0 01-2.2 3.2M1 1l22 22M9.9 9.9a3 3 0 004.2 4.2"
+  />
+);
+export const InfoIcon = (p: IconProps) => (
+  <Icon {...p} path="M12 16v-4m0-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+);
+export const ArrowRightIcon = (p: IconProps) => <Icon {...p} path="M5 12h14M13 6l6 6-6 6" />;

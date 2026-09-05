@@ -16,17 +16,24 @@ export type CheckoutStrings = {
   simulate: string;
   simulateSuccess: string;
   simulateFail: string;
+  sandboxBadge: string;
+  sandboxTitle: string;
+  sandboxBody: string;
+  liveBadge: string;
 };
 
 export default function CheckoutForm({
   courseSlug,
   plan,
   amountLabel,
+  sandbox,
   strings,
 }: {
   courseSlug?: string;
   plan?: string;
   amountLabel: string;
+  /** True when no gateway is configured: nothing is charged and the UI says so. */
+  sandbox: boolean;
   strings: CheckoutStrings;
 }) {
   const [method, setMethod] = useState('stripe');
@@ -93,28 +100,30 @@ export default function CheckoutForm({
         </div>
       )}
 
-      <fieldset className="rounded-xl border border-dashed border-ink-200 bg-ink-50/60 p-4">
-        <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-ink-500">
-          {strings.simulate}
-        </legend>
-        <div className="flex flex-wrap gap-4 text-sm">
-          <label className="inline-flex items-center gap-2">
-            <input
-              type="radio"
-              name="simulate"
-              value="success"
-              defaultChecked
-              className="h-4 w-4 accent-emerald-600"
-            />
-            {strings.simulateSuccess}
-          </label>
-          <label className="inline-flex items-center gap-2">
-            <input type="radio" name="simulate" value="fail" className="h-4 w-4 accent-red-600" />
-            {strings.simulateFail}
-          </label>
-        </div>
-        <p className="mt-2 text-xs leading-relaxed text-ink-500">{strings.methodNote}</p>
-      </fieldset>
+      {sandbox && (
+        <fieldset className="rounded-xl border border-amber-300 bg-amber-50 p-4">
+          <legend className="badge bg-amber-500 px-2.5 text-white">{strings.sandboxBadge}</legend>
+          <p className="text-sm font-semibold text-amber-900">{strings.sandboxTitle}</p>
+          <p className="mt-1.5 text-xs leading-relaxed text-amber-800">{strings.sandboxBody}</p>
+
+          <div className="mt-3 flex flex-wrap gap-4 text-sm text-amber-900">
+            <label className="inline-flex items-center gap-2">
+              <input
+                type="radio"
+                name="simulate"
+                value="success"
+                defaultChecked
+                className="h-4 w-4 accent-emerald-600"
+              />
+              {strings.simulateSuccess}
+            </label>
+            <label className="inline-flex items-center gap-2">
+              <input type="radio" name="simulate" value="fail" className="h-4 w-4 accent-red-600" />
+              {strings.simulateFail}
+            </label>
+          </div>
+        </fieldset>
+      )}
 
       <button type="submit" disabled={pending} className="btn-primary w-full">
         {pending ? strings.processing : strings.payNow.replace('{amount}', amountLabel)}
@@ -122,7 +131,7 @@ export default function CheckoutForm({
 
       <p className="flex items-center justify-center gap-2 text-xs text-ink-400">
         <ShieldIcon width={14} height={14} />
-        {strings.securedBy}
+        {sandbox ? strings.methodNote : strings.securedBy}
       </p>
     </form>
   );

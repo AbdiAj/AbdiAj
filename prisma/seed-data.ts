@@ -103,6 +103,22 @@ export const categories = [
     description: 'Programming foundations with Python, problem solving and real projects.',
     color: '#0f766e',
   },
+  {
+    slug: 'ui-ux-design',
+    name: 'UI/UX Design',
+    nameSo: 'Naqshadeynta UI/UX',
+    nameAr: 'تصميم واجهات وتجربة المستخدم',
+    description: 'Research, wireframes, design systems and prototypes for products people understand.',
+    color: '#db2777',
+  },
+  {
+    slug: 'seo',
+    name: 'SEO',
+    nameSo: 'SEO — Raadinta Google',
+    nameAr: 'تحسين محركات البحث',
+    description: 'Get found on Google: keywords, on-page structure, technical health and measurement.',
+    color: '#0891b2',
+  },
 ];
 
 export const instructors = [

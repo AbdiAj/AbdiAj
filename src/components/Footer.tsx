@@ -10,7 +10,7 @@ export default function Footer({ t }: { t: Dictionary }) {
   return (
     <footer className="no-print mt-auto border-t border-ink-100 bg-ink-900 text-ink-200">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <Link href="/" className="flex items-center gap-2.5">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-base font-bold text-white">
               B
@@ -22,25 +22,25 @@ export default function Footer({ t }: { t: Dictionary }) {
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-300">{t.footer.about}</p>
 
           <ul className="mt-6 space-y-2.5 text-sm">
-            <li className="flex items-center gap-2.5">
+            <li className="flex min-w-0 items-center gap-2.5">
               <MailIcon width={16} height={16} className="text-brand-300" />
-              <a href={`mailto:${site.email}`} className="hover:text-white">
+              <a href={`mailto:${site.email}`} className="link-quiet hover:text-white">
                 {site.email}
               </a>
             </li>
-            <li className="flex items-center gap-2.5">
+            <li className="flex min-w-0 items-center gap-2.5">
               <PhoneIcon width={16} height={16} className="text-brand-300" />
-              <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="hover:text-white">
+              <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="link-quiet hover:text-white">
                 {site.phone}
               </a>
             </li>
-            <li className="flex items-center gap-2.5">
+            <li className="flex min-w-0 items-center gap-2.5">
               <WhatsappIcon width={16} height={16} className="text-brand-300" />
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link-quiet hover:text-white">
                 {t.contact.chatWhatsapp}
               </a>
             </li>
-            <li className="flex items-start gap-2.5">
+            <li className="flex min-w-0 items-start gap-2.5">
               <MapPinIcon width={16} height={16} className="mt-0.5 shrink-0 text-brand-300" />
               <span>{site.address}</span>
             </li>
@@ -61,7 +61,7 @@ export default function Footer({ t }: { t: Dictionary }) {
           <FooterLink href="/login">{t.nav.login}</FooterLink>
         </FooterColumn>
 
-        <div>
+        <div className="min-w-0">
           <h3 className="text-sm font-semibold uppercase tracking-wide text-white">
             {t.footer.newsletter}
           </h3>
@@ -72,13 +72,13 @@ export default function Footer({ t }: { t: Dictionary }) {
             success={t.footer.subscribed}
           />
           <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-xs text-ink-400">
-            <Link href="/terms" className="hover:text-white">
+            <Link href="/terms" className="link-quiet hover:text-white">
               {t.footer.terms}
             </Link>
-            <Link href="/privacy" className="hover:text-white">
+            <Link href="/privacy" className="link-quiet hover:text-white">
               {t.footer.privacy}
             </Link>
-            <Link href="/contact#faq" className="hover:text-white">
+            <Link href="/contact#faq" className="link-quiet hover:text-white">
               {t.footer.faq}
             </Link>
           </div>
@@ -99,7 +99,7 @@ export default function Footer({ t }: { t: Dictionary }) {
 
 function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div>
+    <div className="min-w-0">
       <h3 className="text-sm font-semibold uppercase tracking-wide text-white">{title}</h3>
       <ul className="mt-4 space-y-2.5 text-sm">{children}</ul>
     </div>
@@ -109,7 +109,7 @@ function FooterColumn({ title, children }: { title: string; children: React.Reac
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="text-ink-300 transition hover:text-white">
+      <Link href={href} className="link-quiet text-ink-300 hover:text-white">
         {children}
       </Link>
     </li>

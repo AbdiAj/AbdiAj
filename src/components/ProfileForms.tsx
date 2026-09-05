@@ -3,6 +3,7 @@
 import { useActionState } from 'react';
 import { updateProfileAction, changePasswordAction, type FormState } from '@/actions/auth';
 import { CheckIcon, AlertIcon } from './Icons';
+import PasswordField from './PasswordField';
 
 const initial: FormState = { ok: false };
 
@@ -138,6 +139,8 @@ export function PasswordForm({
     confirmPassword: string;
     save: string;
     saving: string;
+    showPassword: string;
+    hidePassword: string;
   };
 }) {
   const [state, formAction, pending] = useActionState(changePasswordAction, initial);
@@ -147,48 +150,33 @@ export function PasswordForm({
       <h2 className="text-lg font-bold">{strings.changePassword}</h2>
 
       <div className="mt-5 space-y-4">
-        <div>
-          <label htmlFor="current-password" className="label">
-            {strings.currentPassword}
-          </label>
-          <input
-            id="current-password"
-            name="currentPassword"
-            type="password"
-            required
-            autoComplete="current-password"
-            className="input"
-          />
-        </div>
+        <PasswordField
+          id="current-password"
+          name="currentPassword"
+          label={strings.currentPassword}
+          autoComplete="current-password"
+          showLabel={strings.showPassword}
+          hideLabel={strings.hidePassword}
+        />
         <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="new-password" className="label">
-              {strings.newPassword}
-            </label>
-            <input
-              id="new-password"
-              name="newPassword"
-              type="password"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              className="input"
-            />
-          </div>
-          <div>
-            <label htmlFor="confirm-new-password" className="label">
-              {strings.confirmPassword}
-            </label>
-            <input
-              id="confirm-new-password"
-              name="confirmPassword"
-              type="password"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              className="input"
-            />
-          </div>
+          <PasswordField
+            id="new-password"
+            name="newPassword"
+            label={strings.newPassword}
+            autoComplete="new-password"
+            minLength={8}
+            showLabel={strings.showPassword}
+            hideLabel={strings.hidePassword}
+          />
+          <PasswordField
+            id="confirm-new-password"
+            name="confirmPassword"
+            label={strings.confirmPassword}
+            autoComplete="new-password"
+            minLength={8}
+            showLabel={strings.showPassword}
+            hideLabel={strings.hidePassword}
+          />
         </div>
 
         <Feedback state={state} />

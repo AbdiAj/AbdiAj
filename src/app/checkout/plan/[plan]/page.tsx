@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { getI18n } from '@/i18n';
 import { requireUser } from '@/lib/auth';
 import CheckoutForm from '@/components/CheckoutForm';
+import { isSandboxMode } from '@/lib/payments';
 import { PLAN_PRICES } from '@/lib/plans';
 import { ChevronLeft, CheckIcon } from '@/components/Icons';
 import { formatPrice } from '@/lib/utils';
@@ -40,6 +41,7 @@ export default async function PlanCheckoutPage({ params }: { params: Params }) {
           <div className="rounded-2xl border border-ink-100 bg-white p-6 shadow-card sm:p-8">
             <CheckoutForm
               plan={plan}
+              sandbox={isSandboxMode()}
               amountLabel={formatPrice(price, locale, t.common.free)}
               strings={{
                 paymentMethod: t.checkout.paymentMethod,
@@ -52,6 +54,10 @@ export default async function PlanCheckoutPage({ params }: { params: Params }) {
                 simulate: t.checkout.simulate,
                 simulateSuccess: t.checkout.simulateSuccess,
                 simulateFail: t.checkout.simulateFail,
+                sandboxBadge: t.checkout.sandboxBadge,
+                sandboxTitle: t.checkout.sandboxTitle,
+                sandboxBody: t.checkout.sandboxBody,
+                liveBadge: t.checkout.liveBadge,
               }}
             />
           </div>
